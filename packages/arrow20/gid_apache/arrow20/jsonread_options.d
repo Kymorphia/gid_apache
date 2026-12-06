@@ -11,6 +11,7 @@ import gid_apache.arrow20.schema;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("JSONReadOptions", "JSONReadOptionsClass")
 class JSONReadOptions : gid.gobject2.object.ObjectWrap
 {
 
@@ -156,9 +157,16 @@ class JSONReadOptions : gid.gobject2.object.ObjectWrap
   /** */
   this() nothrow
   {
-    GArrowJSONReadOptions* _cretval;
-    _cretval = garrow_json_read_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowJSONReadOptions* _cretval;
+      _cretval = garrow_json_read_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

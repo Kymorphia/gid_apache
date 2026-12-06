@@ -11,6 +11,7 @@ import gid_apache.arrow21.function_options;
 import gid_apache.arrow21.types;
 
 /** */
+@gidGir("StrptimeOptions", "StrptimeOptionsClass")
 class StrptimeOptions : gid_apache.arrow21.function_options.FunctionOptions
 {
 
@@ -114,9 +115,16 @@ class StrptimeOptions : gid_apache.arrow21.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowStrptimeOptions* _cretval;
-    _cretval = garrow_strptime_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowStrptimeOptions* _cretval;
+      _cretval = garrow_strptime_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

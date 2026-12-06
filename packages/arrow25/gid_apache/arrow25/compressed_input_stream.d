@@ -17,6 +17,7 @@ import gid_apache.arrow25.readable_mixin;
 import gid_apache.arrow25.types;
 
 /** */
+@gidGir("CompressedInputStream", "CompressedInputStreamClass")
 class CompressedInputStream : gid_apache.arrow25.input_stream.InputStream
 {
 
@@ -24,6 +25,15 @@ class CompressedInputStream : gid_apache.arrow25.input_stream.InputStream
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -75,12 +85,19 @@ class CompressedInputStream : gid_apache.arrow25.input_stream.InputStream
   /** */
   this(gid_apache.arrow25.codec.Codec codec, gid_apache.arrow25.input_stream.InputStream raw)
   {
-    GArrowCompressedInputStream* _cretval;
-    GError *_err;
-    _cretval = garrow_compressed_input_stream_new(codec ? cast(GArrowCodec*)codec._cPtr(No.Dup) : null, raw ? cast(GArrowInputStream*)raw._cPtr(No.Dup) : null, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowCompressedInputStream* _cretval;
+      GError *_err;
+      _cretval = garrow_compressed_input_stream_new(codec ? cast(GArrowCodec*)codec._cPtr(No.Dup) : null, raw ? cast(GArrowInputStream*)raw._cPtr(No.Dup) : null, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

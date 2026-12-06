@@ -13,6 +13,7 @@ import gid_apache.arrow21.timestamp_parser;
 import gid_apache.arrow21.types;
 
 /** */
+@gidGir("CSVReadOptions", "CSVReadOptionsClass")
 class CSVReadOptions : gid.gobject2.object.ObjectWrap
 {
 
@@ -332,9 +333,16 @@ class CSVReadOptions : gid.gobject2.object.ObjectWrap
   /** */
   this() nothrow
   {
-    GArrowCSVReadOptions* _cretval;
-    _cretval = garrow_csv_read_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowCSVReadOptions* _cretval;
+      _cretval = garrow_csv_read_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

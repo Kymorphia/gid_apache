@@ -10,6 +10,7 @@ import gid_apache.arrow24.c.types;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("FeatherWriteProperties", "FeatherWritePropertiesClass")
 class FeatherWriteProperties : gid.gobject2.object.ObjectWrap
 {
 
@@ -89,9 +90,16 @@ class FeatherWriteProperties : gid.gobject2.object.ObjectWrap
   /** */
   this() nothrow
   {
-    GArrowFeatherWriteProperties* _cretval;
-    _cretval = garrow_feather_write_properties_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowFeatherWriteProperties* _cretval;
+      _cretval = garrow_feather_write_properties_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

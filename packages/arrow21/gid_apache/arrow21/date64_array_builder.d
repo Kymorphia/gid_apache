@@ -11,6 +11,7 @@ import gid_apache.arrow21.c.types;
 import gid_apache.arrow21.types;
 
 /** */
+@gidGir("Date64ArrayBuilder", "Date64ArrayBuilderClass")
 class Date64ArrayBuilder : gid_apache.arrow21.array_builder.ArrayBuilder
 {
 
@@ -57,9 +58,16 @@ class Date64ArrayBuilder : gid_apache.arrow21.array_builder.ArrayBuilder
   /** */
   this() nothrow
   {
-    GArrowDate64ArrayBuilder* _cretval;
-    _cretval = garrow_date64_array_builder_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowDate64ArrayBuilder* _cretval;
+      _cretval = garrow_date64_array_builder_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

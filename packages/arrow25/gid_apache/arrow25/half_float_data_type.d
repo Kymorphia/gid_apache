@@ -10,6 +10,7 @@ import gid_apache.arrow25.floating_point_data_type;
 import gid_apache.arrow25.types;
 
 /** */
+@gidGir("HalfFloatDataType", "HalfFloatDataTypeClass")
 class HalfFloatDataType : gid_apache.arrow25.floating_point_data_type.FloatingPointDataType
 {
 
@@ -56,9 +57,16 @@ class HalfFloatDataType : gid_apache.arrow25.floating_point_data_type.FloatingPo
   /** */
   this() nothrow
   {
-    GArrowHalfFloatDataType* _cretval;
-    _cretval = garrow_half_float_data_type_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowHalfFloatDataType* _cretval;
+      _cretval = garrow_half_float_data_type_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

@@ -14,6 +14,7 @@ import gid_apache.arrow19.c.types;
 import gid_apache.arrow19.types;
 
 /** */
+@gidGir("Readable", "ReadableInterface")
 interface Readable : GidWrap
 {
 

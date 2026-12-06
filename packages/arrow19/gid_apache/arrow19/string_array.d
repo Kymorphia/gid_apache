@@ -11,6 +11,7 @@ import gid_apache.arrow19.c.types;
 import gid_apache.arrow19.types;
 
 /** */
+@gidGir("StringArray", "StringArrayClass")
 class StringArray : gid_apache.arrow19.binary_array.BinaryArray
 {
 
@@ -18,6 +19,15 @@ class StringArray : gid_apache.arrow19.binary_array.BinaryArray
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -57,9 +67,16 @@ class StringArray : gid_apache.arrow19.binary_array.BinaryArray
   /** */
   this(long length, gid_apache.arrow19.buffer.Buffer valueOffsets, gid_apache.arrow19.buffer.Buffer valueData, gid_apache.arrow19.buffer.Buffer nullBitmap, long nNulls) nothrow
   {
-    GArrowStringArray* _cretval;
-    _cretval = garrow_string_array_new(length, valueOffsets ? cast(GArrowBuffer*)valueOffsets._cPtr(No.Dup) : null, valueData ? cast(GArrowBuffer*)valueData._cPtr(No.Dup) : null, nullBitmap ? cast(GArrowBuffer*)nullBitmap._cPtr(No.Dup) : null, nNulls);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowStringArray* _cretval;
+      _cretval = garrow_string_array_new(length, valueOffsets ? cast(GArrowBuffer*)valueOffsets._cPtr(No.Dup) : null, valueData ? cast(GArrowBuffer*)valueData._cPtr(No.Dup) : null, nullBitmap ? cast(GArrowBuffer*)nullBitmap._cPtr(No.Dup) : null, nNulls);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

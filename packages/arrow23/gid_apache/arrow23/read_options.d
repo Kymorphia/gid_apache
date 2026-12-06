@@ -10,6 +10,7 @@ import gid_apache.arrow23.c.types;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("ReadOptions", "ReadOptionsClass")
 class ReadOptions : gid.gobject2.object.ObjectWrap
 {
 
@@ -94,9 +95,16 @@ class ReadOptions : gid.gobject2.object.ObjectWrap
   /** */
   this() nothrow
   {
-    GArrowReadOptions* _cretval;
-    _cretval = garrow_read_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowReadOptions* _cretval;
+      _cretval = garrow_read_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

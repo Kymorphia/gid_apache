@@ -12,6 +12,7 @@ import gid_apache.arrow25.scalar;
 import gid_apache.arrow25.types;
 
 /** */
+@gidGir("MapLookupOptions", "MapLookupOptionsClass")
 class MapLookupOptions : gid_apache.arrow25.function_options.FunctionOptions
 {
 
@@ -19,6 +20,15 @@ class MapLookupOptions : gid_apache.arrow25.function_options.FunctionOptions
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -96,9 +106,16 @@ class MapLookupOptions : gid_apache.arrow25.function_options.FunctionOptions
   /** */
   this(gid_apache.arrow25.scalar.Scalar queryKey, gid_apache.arrow25.types.MapLookupOccurrence occurrence) nothrow
   {
-    GArrowMapLookupOptions* _cretval;
-    _cretval = garrow_map_lookup_options_new(queryKey ? cast(GArrowScalar*)queryKey._cPtr(No.Dup) : null, occurrence);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowMapLookupOptions* _cretval;
+      _cretval = garrow_map_lookup_options_new(queryKey ? cast(GArrowScalar*)queryKey._cPtr(No.Dup) : null, occurrence);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

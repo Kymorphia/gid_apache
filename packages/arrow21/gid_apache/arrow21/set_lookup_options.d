@@ -12,6 +12,7 @@ import gid_apache.arrow21.function_options;
 import gid_apache.arrow21.types;
 
 /** */
+@gidGir("SetLookupOptions", "SetLookupOptionsClass")
 class SetLookupOptions : gid_apache.arrow21.function_options.FunctionOptions
 {
 
@@ -96,9 +97,16 @@ class SetLookupOptions : gid_apache.arrow21.function_options.FunctionOptions
   /** */
   this(gid_apache.arrow21.datum.Datum valueSet = null) nothrow
   {
-    GArrowSetLookupOptions* _cretval;
-    _cretval = garrow_set_lookup_options_new(valueSet ? cast(GArrowDatum*)valueSet._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, valueSet !is null), Yes.Take);
+    }
+    else
+    {
+      GArrowSetLookupOptions* _cretval;
+      _cretval = garrow_set_lookup_options_new(valueSet ? cast(GArrowDatum*)valueSet._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

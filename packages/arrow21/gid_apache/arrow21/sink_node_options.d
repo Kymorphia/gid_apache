@@ -13,6 +13,7 @@ import gid_apache.arrow21.schema;
 import gid_apache.arrow21.types;
 
 /** */
+@gidGir("SinkNodeOptions", "SinkNodeOptionsClass")
 class SinkNodeOptions : gid_apache.arrow21.execute_node_options.ExecuteNodeOptions
 {
 
@@ -59,9 +60,16 @@ class SinkNodeOptions : gid_apache.arrow21.execute_node_options.ExecuteNodeOptio
   /** */
   this() nothrow
   {
-    GArrowSinkNodeOptions* _cretval;
-    _cretval = garrow_sink_node_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowSinkNodeOptions* _cretval;
+      _cretval = garrow_sink_node_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

@@ -12,6 +12,7 @@ import gid_apache.arrow19.data_type;
 import gid_apache.arrow19.types;
 
 /** */
+@gidGir("Tensor", "TensorClass")
 class Tensor : gid.gobject2.object.ObjectWrap
 {
 
@@ -19,6 +20,15 @@ class Tensor : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -64,26 +74,33 @@ class Tensor : gid.gobject2.object.ObjectWrap
   /** */
   this(gid_apache.arrow19.data_type.DataType dataType, gid_apache.arrow19.buffer.Buffer data, long[] shape, long[] strides = null, string[] dimensionNames = null) nothrow
   {
-    GArrowTensor* _cretval;
-    size_t _nDimensions;
-    if (shape)
-      _nDimensions = cast(size_t)shape.length;
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowTensor* _cretval;
+      size_t _nDimensions;
+      if (shape)
+        _nDimensions = cast(size_t)shape.length;
 
-    auto _shape = cast(long*)shape.ptr;
-    size_t _nStrides;
-    if (strides)
-      _nStrides = cast(size_t)strides.length;
+      auto _shape = cast(long*)shape.ptr;
+      size_t _nStrides;
+      if (strides)
+        _nStrides = cast(size_t)strides.length;
 
-    auto _strides = cast(long*)strides.ptr;
-    size_t _nDimensionNames;
-    if (dimensionNames)
-      _nDimensionNames = cast(size_t)dimensionNames.length;
+      auto _strides = cast(long*)strides.ptr;
+      size_t _nDimensionNames;
+      if (dimensionNames)
+        _nDimensionNames = cast(size_t)dimensionNames.length;
 
-    auto _dimensionNames_arr = new char*[](dimensionNames.length);
-    auto _dimensionNames = cast(char**)_dimensionNames_arr.ptr;
-    foreach (i, s; dimensionNames) _dimensionNames[i] = s.toCString!(No.Malloc);
-    _cretval = garrow_tensor_new(dataType ? cast(GArrowDataType*)dataType._cPtr(No.Dup) : null, data ? cast(GArrowBuffer*)data._cPtr(No.Dup) : null, _shape, _nDimensions, _strides, _nStrides, _dimensionNames, _nDimensionNames);
-    this(_cretval, Yes.Take);
+      auto _dimensionNames_arr = new char*[](dimensionNames.length);
+      auto _dimensionNames = cast(char**)_dimensionNames_arr.ptr;
+      foreach (i, s; dimensionNames) _dimensionNames[i] = s.toCString!(No.Malloc);
+      _cretval = garrow_tensor_new(dataType ? cast(GArrowDataType*)dataType._cPtr(No.Dup) : null, data ? cast(GArrowBuffer*)data._cPtr(No.Dup) : null, _shape, _nDimensions, _strides, _nStrides, _dimensionNames, _nDimensionNames);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

@@ -12,6 +12,7 @@ import gid_apache.arrow20.field;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("StructDataType", "StructDataTypeClass")
 class StructDataType : gid_apache.arrow20.data_type.DataType
 {
 
@@ -19,6 +20,15 @@ class StructDataType : gid_apache.arrow20.data_type.DataType
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -58,11 +68,18 @@ class StructDataType : gid_apache.arrow20.data_type.DataType
   /** */
   this(gid_apache.arrow20.field.Field[] fields) nothrow
   {
-    GArrowStructDataType* _cretval;
-    auto _fields = gListFromD!(gid_apache.arrow20.field.Field)(fields);
-    scope(exit) containerFree!(GList*, gid_apache.arrow20.field.Field, GidOwnership.None)(_fields);
-    _cretval = garrow_struct_data_type_new(_fields);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowStructDataType* _cretval;
+      auto _fields = gListFromD!(gid_apache.arrow20.field.Field)(fields);
+      scope(exit) containerFree!(GList*, gid_apache.arrow20.field.Field, GidOwnership.None)(_fields);
+      _cretval = garrow_struct_data_type_new(_fields);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

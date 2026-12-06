@@ -14,6 +14,7 @@ import gid_apache.arrow24.equal_options;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("Scalar", "ScalarClass")
 class Scalar : gid.gobject2.object.ObjectWrap
 {
 
@@ -21,6 +22,15 @@ class Scalar : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

@@ -15,6 +15,7 @@ import gid_apache.arrowflight23.c.types;
 import gid_apache.arrowflight23.types;
 
 /** */
+@gidGir("RecordBatchWriter", "RecordBatchWriterClass")
 class RecordBatchWriter : gid_apache.arrow23.record_batch_writer.RecordBatchWriter
 {
 
@@ -22,6 +23,15 @@ class RecordBatchWriter : gid_apache.arrow23.record_batch_writer.RecordBatchWrit
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

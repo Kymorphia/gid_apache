@@ -12,6 +12,7 @@ import gid_apache.parquet21.statistics;
 import gid_apache.parquet21.types;
 
 /** */
+@gidGir("ColumnChunkMetadata", "ColumnChunkMetadataClass")
 class ColumnChunkMetadata : gid.gobject2.object.ObjectWrap
 {
 
@@ -19,6 +20,15 @@ class ColumnChunkMetadata : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

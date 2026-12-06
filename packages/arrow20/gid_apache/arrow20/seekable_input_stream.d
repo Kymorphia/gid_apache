@@ -18,6 +18,7 @@ import gid_apache.arrow20.readable_mixin;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("SeekableInputStream", "SeekableInputStreamClass")
 class SeekableInputStream : gid_apache.arrow20.input_stream.InputStream
 {
 
@@ -25,6 +26,15 @@ class SeekableInputStream : gid_apache.arrow20.input_stream.InputStream
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

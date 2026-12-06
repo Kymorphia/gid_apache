@@ -12,6 +12,7 @@ import gid_apache.arrow24.c.types;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("Buffer", "BufferClass")
 class Buffer : gid.gobject2.object.ObjectWrap
 {
 
@@ -19,6 +20,15 @@ class Buffer : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -64,14 +74,21 @@ class Buffer : gid.gobject2.object.ObjectWrap
   /** */
   this(ubyte[] data) nothrow
   {
-    GArrowBuffer* _cretval;
-    long _size;
-    if (data)
-      _size = cast(long)data.length;
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowBuffer* _cretval;
+      long _size;
+      if (data)
+        _size = cast(long)data.length;
 
-    auto _data = cast(ubyte*)data.ptr;
-    _cretval = garrow_buffer_new(_data, _size);
-    this(_cretval, Yes.Take);
+      auto _data = cast(ubyte*)data.ptr;
+      _cretval = garrow_buffer_new(_data, _size);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

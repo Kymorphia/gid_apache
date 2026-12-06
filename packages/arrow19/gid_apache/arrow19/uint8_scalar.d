@@ -10,6 +10,7 @@ import gid_apache.arrow19.scalar;
 import gid_apache.arrow19.types;
 
 /** */
+@gidGir("UInt8Scalar", "UInt8ScalarClass")
 class UInt8Scalar : gid_apache.arrow19.scalar.Scalar
 {
 
@@ -17,6 +18,15 @@ class UInt8Scalar : gid_apache.arrow19.scalar.Scalar
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -56,9 +66,16 @@ class UInt8Scalar : gid_apache.arrow19.scalar.Scalar
   /** */
   this(ubyte value) nothrow
   {
-    GArrowUInt8Scalar* _cretval;
-    _cretval = garrow_uint8_scalar_new(value);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowUInt8Scalar* _cretval;
+      _cretval = garrow_uint8_scalar_new(value);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

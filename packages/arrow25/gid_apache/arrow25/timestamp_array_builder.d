@@ -12,6 +12,7 @@ import gid_apache.arrow25.timestamp_data_type;
 import gid_apache.arrow25.types;
 
 /** */
+@gidGir("TimestampArrayBuilder", "TimestampArrayBuilderClass")
 class TimestampArrayBuilder : gid_apache.arrow25.array_builder.ArrayBuilder
 {
 
@@ -19,6 +20,15 @@ class TimestampArrayBuilder : gid_apache.arrow25.array_builder.ArrayBuilder
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -58,9 +68,16 @@ class TimestampArrayBuilder : gid_apache.arrow25.array_builder.ArrayBuilder
   /** */
   this(gid_apache.arrow25.timestamp_data_type.TimestampDataType dataType) nothrow
   {
-    GArrowTimestampArrayBuilder* _cretval;
-    _cretval = garrow_timestamp_array_builder_new(dataType ? cast(GArrowTimestampDataType*)dataType._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowTimestampArrayBuilder* _cretval;
+      _cretval = garrow_timestamp_array_builder_new(dataType ? cast(GArrowTimestampDataType*)dataType._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

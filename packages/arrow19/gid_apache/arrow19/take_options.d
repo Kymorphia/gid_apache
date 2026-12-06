@@ -10,6 +10,7 @@ import gid_apache.arrow19.function_options;
 import gid_apache.arrow19.types;
 
 /** */
+@gidGir("TakeOptions", "TakeOptionsClass")
 class TakeOptions : gid_apache.arrow19.function_options.FunctionOptions
 {
 
@@ -56,9 +57,16 @@ class TakeOptions : gid_apache.arrow19.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowTakeOptions* _cretval;
-    _cretval = garrow_take_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowTakeOptions* _cretval;
+      _cretval = garrow_take_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

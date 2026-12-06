@@ -10,6 +10,7 @@ import gid_apache.arrow20.integer_data_type;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("Int16DataType", "Int16DataTypeClass")
 class Int16DataType : gid_apache.arrow20.integer_data_type.IntegerDataType
 {
 
@@ -56,9 +57,16 @@ class Int16DataType : gid_apache.arrow20.integer_data_type.IntegerDataType
   /** */
   this() nothrow
   {
-    GArrowInt16DataType* _cretval;
-    _cretval = garrow_int16_data_type_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowInt16DataType* _cretval;
+      _cretval = garrow_int16_data_type_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

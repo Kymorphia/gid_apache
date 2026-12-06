@@ -15,6 +15,7 @@ import gid_apache.arrow25.table;
 import gid_apache.arrow25.types;
 
 /** */
+@gidGir("ORCFileReader", "ORCFileReaderClass")
 class ORCFileReader : gid.gobject2.object.ObjectWrap
 {
 
@@ -22,6 +23,15 @@ class ORCFileReader : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -67,12 +77,19 @@ class ORCFileReader : gid.gobject2.object.ObjectWrap
   /** */
   this(gid_apache.arrow25.seekable_input_stream.SeekableInputStream file)
   {
-    GArrowORCFileReader* _cretval;
-    GError *_err;
-    _cretval = garrow_orc_file_reader_new(file ? cast(GArrowSeekableInputStream*)file._cPtr(No.Dup) : null, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowORCFileReader* _cretval;
+      GError *_err;
+      _cretval = garrow_orc_file_reader_new(file ? cast(GArrowSeekableInputStream*)file._cPtr(No.Dup) : null, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

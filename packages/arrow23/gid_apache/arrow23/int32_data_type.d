@@ -10,6 +10,7 @@ import gid_apache.arrow23.integer_data_type;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("Int32DataType", "Int32DataTypeClass")
 class Int32DataType : gid_apache.arrow23.integer_data_type.IntegerDataType
 {
 
@@ -56,9 +57,16 @@ class Int32DataType : gid_apache.arrow23.integer_data_type.IntegerDataType
   /** */
   this() nothrow
   {
-    GArrowInt32DataType* _cretval;
-    _cretval = garrow_int32_data_type_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowInt32DataType* _cretval;
+      _cretval = garrow_int32_data_type_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

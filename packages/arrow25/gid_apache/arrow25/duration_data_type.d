@@ -10,6 +10,7 @@ import gid_apache.arrow25.temporal_data_type;
 import gid_apache.arrow25.types;
 
 /** */
+@gidGir("DurationDataType", "DurationDataTypeClass")
 class DurationDataType : gid_apache.arrow25.temporal_data_type.TemporalDataType
 {
 
@@ -17,6 +18,15 @@ class DurationDataType : gid_apache.arrow25.temporal_data_type.TemporalDataType
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -56,9 +66,16 @@ class DurationDataType : gid_apache.arrow25.temporal_data_type.TemporalDataType
   /** */
   this(gid_apache.arrow25.types.TimeUnit unit) nothrow
   {
-    GArrowDurationDataType* _cretval;
-    _cretval = garrow_duration_data_type_new(unit);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowDurationDataType* _cretval;
+      _cretval = garrow_duration_data_type_new(unit);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

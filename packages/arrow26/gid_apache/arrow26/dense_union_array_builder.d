@@ -12,6 +12,7 @@ import gid_apache.arrow26.types;
 import gid_apache.arrow26.union_array_builder;
 
 /** */
+@gidGir("DenseUnionArrayBuilder", "DenseUnionArrayBuilderClass")
 class DenseUnionArrayBuilder : gid_apache.arrow26.union_array_builder.UnionArrayBuilder
 {
 
@@ -58,12 +59,19 @@ class DenseUnionArrayBuilder : gid_apache.arrow26.union_array_builder.UnionArray
   /** */
   this(gid_apache.arrow26.dense_union_data_type.DenseUnionDataType dataType = null)
   {
-    GArrowDenseUnionArrayBuilder* _cretval;
-    GError *_err;
-    _cretval = garrow_dense_union_array_builder_new(dataType ? cast(GArrowDenseUnionDataType*)dataType._cPtr(No.Dup) : null, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, dataType !is null), Yes.Take);
+    }
+    else
+    {
+      GArrowDenseUnionArrayBuilder* _cretval;
+      GError *_err;
+      _cretval = garrow_dense_union_array_builder_new(dataType ? cast(GArrowDenseUnionDataType*)dataType._cPtr(No.Dup) : null, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

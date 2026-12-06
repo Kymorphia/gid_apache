@@ -11,6 +11,7 @@ import gid_apache.arrowdataset19.c.types;
 import gid_apache.arrowdataset19.types;
 
 /** */
+@gidGir("PartitioningFactoryOptions", "PartitioningFactoryOptionsClass")
 class PartitioningFactoryOptions : gid.gobject2.object.ObjectWrap
 {
 
@@ -128,9 +129,16 @@ class PartitioningFactoryOptions : gid.gobject2.object.ObjectWrap
   /** */
   this() nothrow
   {
-    GADatasetPartitioningFactoryOptions* _cretval;
-    _cretval = gadataset_partitioning_factory_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GADatasetPartitioningFactoryOptions* _cretval;
+      _cretval = gadataset_partitioning_factory_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

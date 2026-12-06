@@ -11,6 +11,7 @@ import gid_apache.arrow19.c.types;
 import gid_apache.arrow19.types;
 
 /** */
+@gidGir("Writable", "WritableInterface")
 interface Writable : GidWrap
 {
 

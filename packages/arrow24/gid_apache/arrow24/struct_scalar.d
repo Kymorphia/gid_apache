@@ -11,6 +11,7 @@ import gid_apache.arrow24.struct_data_type;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("StructScalar", "StructScalarClass")
 class StructScalar : gid_apache.arrow24.scalar.Scalar
 {
 
@@ -18,6 +19,15 @@ class StructScalar : gid_apache.arrow24.scalar.Scalar
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -57,11 +67,18 @@ class StructScalar : gid_apache.arrow24.scalar.Scalar
   /** */
   this(gid_apache.arrow24.struct_data_type.StructDataType dataType, gid_apache.arrow24.scalar.Scalar[] value) nothrow
   {
-    GArrowStructScalar* _cretval;
-    auto _value = gListFromD!(gid_apache.arrow24.scalar.Scalar)(value);
-    scope(exit) containerFree!(GList*, gid_apache.arrow24.scalar.Scalar, GidOwnership.None)(_value);
-    _cretval = garrow_struct_scalar_new(dataType ? cast(GArrowStructDataType*)dataType._cPtr(No.Dup) : null, _value);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowStructScalar* _cretval;
+      auto _value = gListFromD!(gid_apache.arrow24.scalar.Scalar)(value);
+      scope(exit) containerFree!(GList*, gid_apache.arrow24.scalar.Scalar, GidOwnership.None)(_value);
+      _cretval = garrow_struct_scalar_new(dataType ? cast(GArrowStructDataType*)dataType._cPtr(No.Dup) : null, _value);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

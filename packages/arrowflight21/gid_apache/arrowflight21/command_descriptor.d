@@ -10,6 +10,7 @@ import gid_apache.arrowflight21.descriptor;
 import gid_apache.arrowflight21.types;
 
 /** */
+@gidGir("CommandDescriptor", "CommandDescriptorClass")
 class CommandDescriptor : gid_apache.arrowflight21.descriptor.Descriptor
 {
 
@@ -17,6 +18,15 @@ class CommandDescriptor : gid_apache.arrowflight21.descriptor.Descriptor
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -56,10 +66,17 @@ class CommandDescriptor : gid_apache.arrowflight21.descriptor.Descriptor
   /** */
   this(string command) nothrow
   {
-    GAFlightCommandDescriptor* _cretval;
-    const(char)* _command = command.toCString!(No.Malloc, No.Nullable);
-    _cretval = gaflight_command_descriptor_new(_command);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GAFlightCommandDescriptor* _cretval;
+      const(char)* _command = command.toCString!(No.Malloc, No.Nullable);
+      _cretval = gaflight_command_descriptor_new(_command);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

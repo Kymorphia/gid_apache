@@ -11,6 +11,7 @@ import gid_apache.arrow19.function_options;
 import gid_apache.arrow19.types;
 
 /** */
+@gidGir("QuantileOptions", "QuantileOptionsClass")
 class QuantileOptions : gid_apache.arrow19.function_options.FunctionOptions
 {
 
@@ -118,9 +119,16 @@ class QuantileOptions : gid_apache.arrow19.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowQuantileOptions* _cretval;
-    _cretval = garrow_quantile_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowQuantileOptions* _cretval;
+      _cretval = garrow_quantile_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

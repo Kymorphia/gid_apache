@@ -14,6 +14,7 @@ import gid_apache.arrow23.schema;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("CSVWriter", "CSVWriterClass")
 class CSVWriter : gid_apache.arrow23.record_batch_writer.RecordBatchWriter
 {
 
@@ -21,6 +22,15 @@ class CSVWriter : gid_apache.arrow23.record_batch_writer.RecordBatchWriter
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -60,12 +70,19 @@ class CSVWriter : gid_apache.arrow23.record_batch_writer.RecordBatchWriter
   /** */
   this(gid_apache.arrow23.output_stream.OutputStream sink, gid_apache.arrow23.schema.Schema schema, gid_apache.arrow23.csvwrite_options.CSVWriteOptions options = null)
   {
-    GArrowCSVWriter* _cretval;
-    GError *_err;
-    _cretval = garrow_csv_writer_new(sink ? cast(GArrowOutputStream*)sink._cPtr(No.Dup) : null, schema ? cast(GArrowSchema*)schema._cPtr(No.Dup) : null, options ? cast(GArrowCSVWriteOptions*)options._cPtr(No.Dup) : null, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowCSVWriter* _cretval;
+      GError *_err;
+      _cretval = garrow_csv_writer_new(sink ? cast(GArrowOutputStream*)sink._cPtr(No.Dup) : null, schema ? cast(GArrowSchema*)schema._cPtr(No.Dup) : null, options ? cast(GArrowCSVWriteOptions*)options._cPtr(No.Dup) : null, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

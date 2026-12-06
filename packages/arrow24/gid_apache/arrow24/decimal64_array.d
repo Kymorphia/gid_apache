@@ -12,6 +12,7 @@ import gid_apache.arrow24.fixed_size_binary_array;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("Decimal64Array", "Decimal64ArrayClass")
 class Decimal64Array : gid_apache.arrow24.fixed_size_binary_array.FixedSizeBinaryArray
 {
 
@@ -19,6 +20,15 @@ class Decimal64Array : gid_apache.arrow24.fixed_size_binary_array.FixedSizeBinar
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

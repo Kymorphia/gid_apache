@@ -10,6 +10,7 @@ import gid_apache.arrow20.integer_data_type;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("UInt8DataType", "UInt8DataTypeClass")
 class UInt8DataType : gid_apache.arrow20.integer_data_type.IntegerDataType
 {
 
@@ -56,9 +57,16 @@ class UInt8DataType : gid_apache.arrow20.integer_data_type.IntegerDataType
   /** */
   this() nothrow
   {
-    GArrowUInt8DataType* _cretval;
-    _cretval = garrow_uint8_data_type_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowUInt8DataType* _cretval;
+      _cretval = garrow_uint8_data_type_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

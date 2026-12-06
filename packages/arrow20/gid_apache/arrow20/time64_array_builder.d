@@ -12,6 +12,7 @@ import gid_apache.arrow20.time64_data_type;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("Time64ArrayBuilder", "Time64ArrayBuilderClass")
 class Time64ArrayBuilder : gid_apache.arrow20.array_builder.ArrayBuilder
 {
 
@@ -19,6 +20,15 @@ class Time64ArrayBuilder : gid_apache.arrow20.array_builder.ArrayBuilder
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -58,9 +68,16 @@ class Time64ArrayBuilder : gid_apache.arrow20.array_builder.ArrayBuilder
   /** */
   this(gid_apache.arrow20.time64_data_type.Time64DataType dataType) nothrow
   {
-    GArrowTime64ArrayBuilder* _cretval;
-    _cretval = garrow_time64_array_builder_new(dataType ? cast(GArrowTime64DataType*)dataType._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowTime64ArrayBuilder* _cretval;
+      _cretval = garrow_time64_array_builder_new(dataType ? cast(GArrowTime64DataType*)dataType._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

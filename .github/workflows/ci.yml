@@ -10,7 +10,7 @@ env:
   # gid version this repository's packages depend on (see gidgen.json). The published DUB
   # package zip provides the defs/ and gir/ of the gid dependency; gidgen itself is checked
   # out from its own repository below. No local sibling checkout of gid is needed.
-  GID_VERSION: "0.9.16"
+  GID_VERSION: "0.9.18"
 
 jobs:
   build:

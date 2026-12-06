@@ -11,6 +11,7 @@ import gid_apache.arrow24.c.types;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("File", "FileInterface")
 interface File : GidWrap
 {
 

@@ -11,6 +11,7 @@ import gid_apache.arrow21.c.types;
 import gid_apache.arrow21.types;
 
 /** */
+@gidGir("BooleanArrayBuilder", "BooleanArrayBuilderClass")
 class BooleanArrayBuilder : gid_apache.arrow21.array_builder.ArrayBuilder
 {
 
@@ -57,9 +58,16 @@ class BooleanArrayBuilder : gid_apache.arrow21.array_builder.ArrayBuilder
   /** */
   this() nothrow
   {
-    GArrowBooleanArrayBuilder* _cretval;
-    _cretval = garrow_boolean_array_builder_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowBooleanArrayBuilder* _cretval;
+      _cretval = garrow_boolean_array_builder_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

@@ -14,6 +14,7 @@ import gid_apache.arrow20.fixed_size_binary_array_builder;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("Decimal128ArrayBuilder", "Decimal128ArrayBuilderClass")
 class Decimal128ArrayBuilder : gid_apache.arrow20.fixed_size_binary_array_builder.FixedSizeBinaryArrayBuilder
 {
 
@@ -21,6 +22,15 @@ class Decimal128ArrayBuilder : gid_apache.arrow20.fixed_size_binary_array_builde
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -60,9 +70,16 @@ class Decimal128ArrayBuilder : gid_apache.arrow20.fixed_size_binary_array_builde
   /** */
   this(gid_apache.arrow20.decimal128_data_type.Decimal128DataType dataType) nothrow
   {
-    GArrowDecimal128ArrayBuilder* _cretval;
-    _cretval = garrow_decimal128_array_builder_new(dataType ? cast(GArrowDecimal128DataType*)dataType._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowDecimal128ArrayBuilder* _cretval;
+      _cretval = garrow_decimal128_array_builder_new(dataType ? cast(GArrowDecimal128DataType*)dataType._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

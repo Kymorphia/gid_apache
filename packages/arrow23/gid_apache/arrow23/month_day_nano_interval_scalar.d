@@ -12,6 +12,7 @@ import gid_apache.arrow23.scalar;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("MonthDayNanoIntervalScalar", "MonthDayNanoIntervalScalarClass")
 class MonthDayNanoIntervalScalar : gid_apache.arrow23.scalar.Scalar
 {
 
@@ -19,6 +20,15 @@ class MonthDayNanoIntervalScalar : gid_apache.arrow23.scalar.Scalar
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -58,9 +68,16 @@ class MonthDayNanoIntervalScalar : gid_apache.arrow23.scalar.Scalar
   /** */
   this(gid_apache.arrow23.month_day_nano.MonthDayNano value) nothrow
   {
-    GArrowMonthDayNanoIntervalScalar* _cretval;
-    _cretval = garrow_month_day_nano_interval_scalar_new(value ? cast(GArrowMonthDayNano*)value._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowMonthDayNanoIntervalScalar* _cretval;
+      _cretval = garrow_month_day_nano_interval_scalar_new(value ? cast(GArrowMonthDayNano*)value._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

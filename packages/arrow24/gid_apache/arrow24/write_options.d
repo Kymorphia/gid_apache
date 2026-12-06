@@ -11,6 +11,7 @@ import gid_apache.arrow24.codec;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("WriteOptions", "WriteOptionsClass")
 class WriteOptions : gid.gobject2.object.ObjectWrap
 {
 
@@ -185,9 +186,16 @@ class WriteOptions : gid.gobject2.object.ObjectWrap
   /** */
   this() nothrow
   {
-    GArrowWriteOptions* _cretval;
-    _cretval = garrow_write_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowWriteOptions* _cretval;
+      _cretval = garrow_write_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

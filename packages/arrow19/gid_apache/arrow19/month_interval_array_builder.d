@@ -11,6 +11,7 @@ import gid_apache.arrow19.c.types;
 import gid_apache.arrow19.types;
 
 /** */
+@gidGir("MonthIntervalArrayBuilder", "MonthIntervalArrayBuilderClass")
 class MonthIntervalArrayBuilder : gid_apache.arrow19.array_builder.ArrayBuilder
 {
 
@@ -57,9 +58,16 @@ class MonthIntervalArrayBuilder : gid_apache.arrow19.array_builder.ArrayBuilder
   /** */
   this() nothrow
   {
-    GArrowMonthIntervalArrayBuilder* _cretval;
-    _cretval = garrow_month_interval_array_builder_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowMonthIntervalArrayBuilder* _cretval;
+      _cretval = garrow_month_interval_array_builder_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

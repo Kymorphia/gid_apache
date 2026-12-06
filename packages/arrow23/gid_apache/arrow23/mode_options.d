@@ -11,6 +11,7 @@ import gid_apache.arrow23.function_options;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("ModeOptions", "ModeOptionsClass")
 class ModeOptions : gid_apache.arrow23.function_options.FunctionOptions
 {
 
@@ -114,9 +115,16 @@ class ModeOptions : gid_apache.arrow23.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowModeOptions* _cretval;
-    _cretval = garrow_mode_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowModeOptions* _cretval;
+      _cretval = garrow_mode_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

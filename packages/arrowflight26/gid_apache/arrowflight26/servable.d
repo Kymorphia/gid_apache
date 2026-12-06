@@ -10,6 +10,7 @@ import gid_apache.arrowflight26.c.types;
 import gid_apache.arrowflight26.types;
 
 /** */
+@gidGir("Servable", "ServableInterface")
 interface Servable : GidWrap
 {
 

@@ -10,6 +10,7 @@ import gid_apache.arrow20.interval_data_type;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("MonthIntervalDataType", "MonthIntervalDataTypeClass")
 class MonthIntervalDataType : gid_apache.arrow20.interval_data_type.IntervalDataType
 {
 
@@ -56,9 +57,16 @@ class MonthIntervalDataType : gid_apache.arrow20.interval_data_type.IntervalData
   /** */
   this() nothrow
   {
-    GArrowMonthIntervalDataType* _cretval;
-    _cretval = garrow_month_interval_data_type_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowMonthIntervalDataType* _cretval;
+      _cretval = garrow_month_interval_data_type_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

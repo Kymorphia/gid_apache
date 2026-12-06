@@ -12,6 +12,7 @@ import gid_apache.arrow20.field;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("Schema", "SchemaClass")
 class Schema : gid.gobject2.object.ObjectWrap
 {
 
@@ -19,6 +20,15 @@ class Schema : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -58,11 +68,18 @@ class Schema : gid.gobject2.object.ObjectWrap
   /** */
   this(gid_apache.arrow20.field.Field[] fields) nothrow
   {
-    GArrowSchema* _cretval;
-    auto _fields = gListFromD!(gid_apache.arrow20.field.Field)(fields);
-    scope(exit) containerFree!(GList*, gid_apache.arrow20.field.Field, GidOwnership.None)(_fields);
-    _cretval = garrow_schema_new(_fields);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowSchema* _cretval;
+      auto _fields = gListFromD!(gid_apache.arrow20.field.Field)(fields);
+      scope(exit) containerFree!(GList*, gid_apache.arrow20.field.Field, GidOwnership.None)(_fields);
+      _cretval = garrow_schema_new(_fields);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

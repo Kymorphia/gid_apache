@@ -10,6 +10,7 @@ import gid_apache.arrow23.c.types;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("DayMillisecond", "DayMillisecondClass")
 class DayMillisecond : gid.gobject2.object.ObjectWrap
 {
 
@@ -17,6 +18,15 @@ class DayMillisecond : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -94,9 +104,16 @@ class DayMillisecond : gid.gobject2.object.ObjectWrap
   /** */
   this(int day, int millisecond) nothrow
   {
-    GArrowDayMillisecond* _cretval;
-    _cretval = garrow_day_millisecond_new(day, millisecond);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowDayMillisecond* _cretval;
+      _cretval = garrow_day_millisecond_new(day, millisecond);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

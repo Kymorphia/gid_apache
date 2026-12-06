@@ -11,6 +11,7 @@ import gid_apache.arrowdataset20.c.types;
 import gid_apache.arrowdataset20.types;
 
 /** */
+@gidGir("FinishOptions", "FinishOptionsClass")
 class FinishOptions : gid.gobject2.object.ObjectWrap
 {
 
@@ -114,9 +115,16 @@ class FinishOptions : gid.gobject2.object.ObjectWrap
   /** */
   this() nothrow
   {
-    GADatasetFinishOptions* _cretval;
-    _cretval = gadataset_finish_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GADatasetFinishOptions* _cretval;
+      _cretval = gadataset_finish_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

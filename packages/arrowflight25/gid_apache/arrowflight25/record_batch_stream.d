@@ -13,6 +13,7 @@ import gid_apache.arrowflight25.data_stream;
 import gid_apache.arrowflight25.types;
 
 /** */
+@gidGir("RecordBatchStream", "RecordBatchStreamClass")
 class RecordBatchStream : gid_apache.arrowflight25.data_stream.DataStream
 {
 
@@ -20,6 +21,15 @@ class RecordBatchStream : gid_apache.arrowflight25.data_stream.DataStream
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -68,9 +78,16 @@ class RecordBatchStream : gid_apache.arrowflight25.data_stream.DataStream
   /** */
   this(gid_apache.arrow25.record_batch_reader.RecordBatchReader reader, gid_apache.arrow25.write_options.WriteOptions options = null) nothrow
   {
-    GAFlightRecordBatchStream* _cretval;
-    _cretval = gaflight_record_batch_stream_new(reader ? cast(GArrowRecordBatchReader*)reader._cPtr(No.Dup) : null, options ? cast(GArrowWriteOptions*)options._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GAFlightRecordBatchStream* _cretval;
+      _cretval = gaflight_record_batch_stream_new(reader ? cast(GArrowRecordBatchReader*)reader._cPtr(No.Dup) : null, options ? cast(GArrowWriteOptions*)options._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

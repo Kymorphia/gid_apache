@@ -10,6 +10,7 @@ import gid_apache.arrow22.c.types;
 import gid_apache.arrow22.types;
 
 /** */
+@gidGir("S3GlobalOptions", "S3GlobalOptionsClass")
 class S3GlobalOptions : gid.gobject2.object.ObjectWrap
 {
 
@@ -75,9 +76,16 @@ class S3GlobalOptions : gid.gobject2.object.ObjectWrap
   /** */
   this() nothrow
   {
-    GArrowS3GlobalOptions* _cretval;
-    _cretval = garrow_s3_global_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowS3GlobalOptions* _cretval;
+      _cretval = garrow_s3_global_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

@@ -10,6 +10,7 @@ import gid_apache.arrow21.interval_data_type;
 import gid_apache.arrow21.types;
 
 /** */
+@gidGir("MonthDayNanoIntervalDataType", "MonthDayNanoIntervalDataTypeClass")
 class MonthDayNanoIntervalDataType : gid_apache.arrow21.interval_data_type.IntervalDataType
 {
 
@@ -56,9 +57,16 @@ class MonthDayNanoIntervalDataType : gid_apache.arrow21.interval_data_type.Inter
   /** */
   this() nothrow
   {
-    GArrowMonthDayNanoIntervalDataType* _cretval;
-    _cretval = garrow_month_day_nano_interval_data_type_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowMonthDayNanoIntervalDataType* _cretval;
+      _cretval = garrow_month_day_nano_interval_data_type_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

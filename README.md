@@ -37,7 +37,7 @@ Add `gid_apache` and `gid` as dependencies of your dub project and use the sub-p
 }
 ```
 
-The `gid` packages needed are pulled in automatically (`"gid:glib2": "~>0.9.17"`, etc.).
+The `gid` packages needed are pulled in automatically (`"gid:glib2": "~>0.9.18"`, etc.).
 The matching Arrow GLib shared libraries (`libarrow-glib.so.2300` for version 23, etc.) are loaded at runtime.
 
 The bindings are used like those of the other giD packages, consult the [giD README](https://github.com/Kymorphia/gid) for more information.
@@ -59,7 +59,7 @@ make packages  # builds all of the packages against ../gid (registered with dub 
 ```
 
 The `gid` dependency in `gidgen.json` makes gidgen load the defs and GIRs of **gid** only for resolving types,
-its packages are not written here and the dependencies on them are generated as `"gid:glib2": "~>0.9.17"`.
+its packages are not written here and the dependencies on them are generated as `"gid:glib2": "~>0.9.18"`.
 The `version` there is the dub version constraint used in all generated package dependencies on gid,
 `gidgen` needs to be a version which supports the `dependencies` option.
 

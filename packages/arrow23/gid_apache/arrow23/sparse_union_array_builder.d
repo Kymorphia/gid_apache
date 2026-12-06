@@ -12,6 +12,7 @@ import gid_apache.arrow23.types;
 import gid_apache.arrow23.union_array_builder;
 
 /** */
+@gidGir("SparseUnionArrayBuilder", "SparseUnionArrayBuilderClass")
 class SparseUnionArrayBuilder : gid_apache.arrow23.union_array_builder.UnionArrayBuilder
 {
 
@@ -58,12 +59,19 @@ class SparseUnionArrayBuilder : gid_apache.arrow23.union_array_builder.UnionArra
   /** */
   this(gid_apache.arrow23.sparse_union_data_type.SparseUnionDataType dataType = null)
   {
-    GArrowSparseUnionArrayBuilder* _cretval;
-    GError *_err;
-    _cretval = garrow_sparse_union_array_builder_new(dataType ? cast(GArrowSparseUnionDataType*)dataType._cPtr(No.Dup) : null, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, dataType !is null), Yes.Take);
+    }
+    else
+    {
+      GArrowSparseUnionArrayBuilder* _cretval;
+      GError *_err;
+      _cretval = garrow_sparse_union_array_builder_new(dataType ? cast(GArrowSparseUnionDataType*)dataType._cPtr(No.Dup) : null, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

@@ -11,6 +11,7 @@ import gid_apache.arrow20.sort_key;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("SortOptions", "SortOptionsClass")
 class SortOptions : gid_apache.arrow20.function_options.FunctionOptions
 {
 
@@ -57,11 +58,18 @@ class SortOptions : gid_apache.arrow20.function_options.FunctionOptions
   /** */
   this(gid_apache.arrow20.sort_key.SortKey[] sortKeys = null) nothrow
   {
-    GArrowSortOptions* _cretval;
-    auto _sortKeys = gListFromD!(gid_apache.arrow20.sort_key.SortKey)(sortKeys);
-    scope(exit) containerFree!(GList*, gid_apache.arrow20.sort_key.SortKey, GidOwnership.None)(_sortKeys);
-    _cretval = garrow_sort_options_new(_sortKeys);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, sortKeys !is null), Yes.Take);
+    }
+    else
+    {
+      GArrowSortOptions* _cretval;
+      auto _sortKeys = gListFromD!(gid_apache.arrow20.sort_key.SortKey)(sortKeys);
+      scope(exit) containerFree!(GList*, gid_apache.arrow20.sort_key.SortKey, GidOwnership.None)(_sortKeys);
+      _cretval = garrow_sort_options_new(_sortKeys);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /**

@@ -5,6 +5,15 @@ public import gid.core.basictypes;
 public import gid.gobject2.c.types;
 public import gid.gio2.c.types;
 
+/// GIR namespace of the binding (used to export D-defined GObject types to GIR)
+enum string _gidGirNamespace = "Arrow";
+
+/// GIR namespace version of the binding
+enum string _gidGirVersion = "25.0";
+
+/// C headers of the binding library (included by the C headers of D libraries using its types)
+enum string[] _gidGirCIncludes = ["arrow-glib/arrow-glib.h"];
+
 /** */
 alias GArrowTimePoint = long;
 
@@ -12,6 +21,7 @@ alias GArrowTimePoint = long;
     They correspond to the values of
     `arrow::compute::AssumeTimezoneOptions::Ambiguous`.
 */
+@gidGir("AssumeTimezoneAmbiguous")
 enum GArrowAssumeTimezoneAmbiguous
 {
   /**
@@ -34,6 +44,7 @@ enum GArrowAssumeTimezoneAmbiguous
     They correspond to the values of
     `arrow::compute::AssumeTimezoneOptions::Nonexistent`.
 */
+@gidGir("AssumeTimezoneNonexistent")
 enum GArrowAssumeTimezoneNonexistent
 {
   /**
@@ -56,6 +67,7 @@ enum GArrowAssumeTimezoneNonexistent
 /**
     They are corresponding to `arrow::csv::QuotingStyle` values.
 */
+@gidGir("CSVQuotingStyle")
 enum GArrowCSVQuotingStyle
 {
   /**
@@ -77,6 +89,7 @@ enum GArrowCSVQuotingStyle
 /**
     They correspond to the values of `arrow::compute::CalendarUnit`.
 */
+@gidGir("CalendarUnit")
 enum GArrowCalendarUnit
 {
   /**
@@ -138,6 +151,7 @@ enum GArrowCalendarUnit
 /**
     They are corresponding to `arrow::Compression::type` values.
 */
+@gidGir("CompressionType")
 enum GArrowCompressionType
 {
   /**
@@ -184,6 +198,7 @@ enum GArrowCompressionType
 /**
     They correspond to the values of `arrow::compute::CountOptions::CountMode`.
 */
+@gidGir("CountMode")
 enum GArrowCountMode
 {
   /**
@@ -206,6 +221,7 @@ enum GArrowCountMode
     They correspond to the values of
     `arrow::compute::DictionaryEncodeOptions::NullEncodingBehavior`.
 */
+@gidGir("DictionaryEncodeNullEncodingBehavior")
 enum GArrowDictionaryEncodeNullEncodingBehavior
 {
   /**
@@ -226,6 +242,7 @@ enum GArrowDictionaryEncodeNullEncodingBehavior
     
     They are corresponding to `arrow::Status` values.
 */
+@gidGir("Error")
 enum GArrowError
 {
   /**
@@ -305,6 +322,7 @@ enum GArrowError
 /**
     They are corresponding to `arrow::io::FileMode::type` values.
 */
+@gidGir("FileMode")
 enum GArrowFileMode
 {
   /**
@@ -326,6 +344,7 @@ enum GArrowFileMode
 /**
     They are corresponding to `arrow::fs::FileType` values.
 */
+@gidGir("FileType")
 enum GArrowFileType
 {
   /**
@@ -353,6 +372,7 @@ enum GArrowFileType
     They are corresponding to
     `arrow::compute::FilterOptions::NullSelectionBehavior` values.
 */
+@gidGir("FilterNullSelectionBehavior")
 enum GArrowFilterNullSelectionBehavior
 {
   /**
@@ -371,6 +391,7 @@ enum GArrowFilterNullSelectionBehavior
     
     Since 7.0.0
 */
+@gidGir("IntervalType")
 enum GArrowIntervalType
 {
   /**
@@ -394,6 +415,7 @@ enum GArrowIntervalType
 /**
     They are corresponding to `arrow::json::UnexpectedFieldBehavior` values.
 */
+@gidGir("JSONReadUnexpectedFieldBehavior")
 enum GArrowJSONReadUnexpectedFieldBehavior
 {
   /**
@@ -416,6 +438,7 @@ enum GArrowJSONReadUnexpectedFieldBehavior
     They correspond to the values of
     `arrow::compute::JoinOptions::NullHandlingBehavior`.
 */
+@gidGir("JoinNullHandlingBehavior")
 enum GArrowJoinNullHandlingBehavior
 {
   /**
@@ -439,6 +462,7 @@ enum GArrowJoinNullHandlingBehavior
 /**
     They correspond to the values of `arrow::compute::JoinType`.
 */
+@gidGir("JoinType")
 enum GArrowJoinType
 {
   /** */
@@ -470,6 +494,7 @@ enum GArrowJoinType
     They correspond to the values of
     `std::optional<bool>` for `arrow::compute::ListSliceOptions::return_fixed_size_list`.
 */
+@gidGir("ListSliceReturnFixedSizeList")
 enum GArrowListSliceReturnFixedSizeList
 {
   /**
@@ -496,6 +521,7 @@ enum GArrowListSliceReturnFixedSizeList
     They correspond to the values of
     `arrow::compute::MapLookupOptions::Occurrence`.
 */
+@gidGir("MapLookupOccurrence")
 enum GArrowMapLookupOccurrence
 {
   /**
@@ -518,6 +544,7 @@ enum GArrowMapLookupOccurrence
     They are corresponding to `arrow::ipc::MetadataVersion::type`
     values.
 */
+@gidGir("MetadataVersion")
 enum GArrowMetadataVersion
 {
   /**
@@ -539,6 +566,7 @@ enum GArrowMetadataVersion
 /**
     They are corresponding to `arrow::compute::NullPlacement` values.
 */
+@gidGir("NullPlacement")
 enum GArrowNullPlacement
 {
   /**
@@ -560,6 +588,7 @@ enum GArrowNullPlacement
     [gid_apache.arrow26.types.OptionalNullPlacement.Unspecified] is used to specify
     `std::nullopt`.
 */
+@gidGir("OptionalNullPlacement")
 enum GArrowOptionalNullPlacement
 {
   /**
@@ -590,6 +619,7 @@ enum GArrowOptionalNullPlacement
     They correspond to the values of
     `arrow::compute::PivotWiderOptions::UnexpectedKeyBehavior`.
 */
+@gidGir("PivotWiderUnexpectedKeyBehavior")
 enum GArrowPivotWiderUnexpectedKeyBehavior
 {
   /**
@@ -609,6 +639,7 @@ enum GArrowPivotWiderUnexpectedKeyBehavior
     They correspond to the values of
     `arrow::compute::QuantileOptions::Interpolation`.
 */
+@gidGir("QuantileInterpolation")
 enum GArrowQuantileInterpolation
 {
   /**
@@ -638,6 +669,7 @@ enum GArrowQuantileInterpolation
 }
 
 /** */
+@gidGir("RankTiebreaker")
 enum GArrowRankTiebreaker
 {
   /** */
@@ -656,6 +688,7 @@ enum GArrowRankTiebreaker
 /**
     They correspond to the values of `arrow::compute::RoundMode`.
 */
+@gidGir("RoundMode")
 enum GArrowRoundMode
 {
   /** */
@@ -713,6 +746,7 @@ enum GArrowRoundMode
 /**
     They are corresponding to `arrow::fs::S3LogLevel` values.
 */
+@gidGir("S3LogLevel")
 enum GArrowS3LogLevel
 {
   /**
@@ -754,6 +788,7 @@ enum GArrowS3LogLevel
 /**
     They are corresponding to `arrow::compute::SortOrder` values.
 */
+@gidGir("SortOrder")
 enum GArrowSortOrder
 {
   /**
@@ -770,6 +805,7 @@ enum GArrowSortOrder
 /**
     They are corresponding to `arrow::TimeUnit::type` values.
 */
+@gidGir("TimeUnit")
 enum GArrowTimeUnit
 {
   /**
@@ -796,6 +832,7 @@ enum GArrowTimeUnit
 /**
     They are corresponding to `arrow::Type::type` values.
 */
+@gidGir("Type")
 enum GArrowType
 {
   /**
@@ -1026,6 +1063,7 @@ enum GArrowType
 /**
     They correspond to the values of `arrow::compute::Utf8NormalizeOptions::Form`.
 */
+@gidGir("UTF8NormalizeForm")
 enum GArrowUTF8NormalizeForm
 {
   /**
@@ -2638,6 +2676,7 @@ struct GArrowFileInputStreamClass
 }
 
 /** */
+@gidGir("FileInterface")
 struct GArrowFileInterface;
 
 /** */
@@ -4282,6 +4321,7 @@ struct GArrowReadOptionsClass
 struct GArrowReadable;
 
 /** */
+@gidGir("ReadableInterface")
 struct GArrowReadableInterface;
 
 /** */
@@ -5854,9 +5894,11 @@ struct GArrowWritable;
 struct GArrowWritableFile;
 
 /** */
+@gidGir("WritableFileInterface")
 struct GArrowWritableFileInterface;
 
 /** */
+@gidGir("WritableInterface")
 struct GArrowWritableInterface;
 
 /** */

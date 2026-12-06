@@ -11,6 +11,7 @@ import gid_apache.arrowflight20.c.types;
 import gid_apache.arrowflight20.types;
 
 /** */
+@gidGir("Location", "LocationClass")
 class Location : gid.gobject2.object.ObjectWrap
 {
 
@@ -18,6 +19,15 @@ class Location : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -57,13 +67,20 @@ class Location : gid.gobject2.object.ObjectWrap
   /** */
   this(string uri)
   {
-    GAFlightLocation* _cretval;
-    const(char)* _uri = uri.toCString!(No.Malloc, No.Nullable);
-    GError *_err;
-    _cretval = gaflight_location_new(_uri, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GAFlightLocation* _cretval;
+      const(char)* _uri = uri.toCString!(No.Malloc, No.Nullable);
+      GError *_err;
+      _cretval = gaflight_location_new(_uri, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

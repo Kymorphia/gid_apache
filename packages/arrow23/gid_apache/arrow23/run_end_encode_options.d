@@ -12,6 +12,7 @@ import gid_apache.arrow23.function_options;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("RunEndEncodeOptions", "RunEndEncodeOptionsClass")
 class RunEndEncodeOptions : gid_apache.arrow23.function_options.FunctionOptions
 {
 
@@ -77,9 +78,16 @@ class RunEndEncodeOptions : gid_apache.arrow23.function_options.FunctionOptions
   /** */
   this(gid_apache.arrow23.data_type.DataType runEndDataType = null) nothrow
   {
-    GArrowRunEndEncodeOptions* _cretval;
-    _cretval = garrow_run_end_encode_options_new(runEndDataType ? cast(GArrowDataType*)runEndDataType._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, runEndDataType !is null), Yes.Take);
+    }
+    else
+    {
+      GArrowRunEndEncodeOptions* _cretval;
+      _cretval = garrow_run_end_encode_options_new(runEndDataType ? cast(GArrowDataType*)runEndDataType._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

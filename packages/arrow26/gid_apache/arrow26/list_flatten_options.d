@@ -11,6 +11,7 @@ import gid_apache.arrow26.function_options;
 import gid_apache.arrow26.types;
 
 /** */
+@gidGir("ListFlattenOptions", "ListFlattenOptionsClass")
 class ListFlattenOptions : gid_apache.arrow26.function_options.FunctionOptions
 {
 
@@ -76,9 +77,16 @@ class ListFlattenOptions : gid_apache.arrow26.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowListFlattenOptions* _cretval;
-    _cretval = garrow_list_flatten_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowListFlattenOptions* _cretval;
+      _cretval = garrow_list_flatten_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

@@ -16,6 +16,7 @@ import gid_apache.arrow23.types;
 import gid_apache.arrow23.union_array;
 
 /** */
+@gidGir("DenseUnionArray", "DenseUnionArrayClass")
 class DenseUnionArray : gid_apache.arrow23.union_array.UnionArray
 {
 
@@ -23,6 +24,15 @@ class DenseUnionArray : gid_apache.arrow23.union_array.UnionArray
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -68,14 +78,21 @@ class DenseUnionArray : gid_apache.arrow23.union_array.UnionArray
   /** */
   this(gid_apache.arrow23.int8_array.Int8Array typeIds, gid_apache.arrow23.int32_array.Int32Array valueOffsets, gid_apache.arrow23.array.Array[] fields)
   {
-    GArrowDenseUnionArray* _cretval;
-    auto _fields = gListFromD!(gid_apache.arrow23.array.Array)(fields);
-    scope(exit) containerFree!(GList*, gid_apache.arrow23.array.Array, GidOwnership.None)(_fields);
-    GError *_err;
-    _cretval = garrow_dense_union_array_new(typeIds ? cast(GArrowInt8Array*)typeIds._cPtr(No.Dup) : null, valueOffsets ? cast(GArrowInt32Array*)valueOffsets._cPtr(No.Dup) : null, _fields, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowDenseUnionArray* _cretval;
+      auto _fields = gListFromD!(gid_apache.arrow23.array.Array)(fields);
+      scope(exit) containerFree!(GList*, gid_apache.arrow23.array.Array, GidOwnership.None)(_fields);
+      GError *_err;
+      _cretval = garrow_dense_union_array_new(typeIds ? cast(GArrowInt8Array*)typeIds._cPtr(No.Dup) : null, valueOffsets ? cast(GArrowInt32Array*)valueOffsets._cPtr(No.Dup) : null, _fields, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

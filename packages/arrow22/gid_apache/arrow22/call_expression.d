@@ -11,6 +11,7 @@ import gid_apache.arrow22.function_options;
 import gid_apache.arrow22.types;
 
 /** */
+@gidGir("CallExpression", "CallExpressionClass")
 class CallExpression : gid_apache.arrow22.expression.Expression
 {
 
@@ -18,6 +19,15 @@ class CallExpression : gid_apache.arrow22.expression.Expression
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -57,12 +67,19 @@ class CallExpression : gid_apache.arrow22.expression.Expression
   /** */
   this(string function_, gid_apache.arrow22.expression.Expression[] arguments, gid_apache.arrow22.function_options.FunctionOptions options = null) nothrow
   {
-    GArrowCallExpression* _cretval;
-    const(char)* _function_ = function_.toCString!(No.Malloc, No.Nullable);
-    auto _arguments = gListFromD!(gid_apache.arrow22.expression.Expression)(arguments);
-    scope(exit) containerFree!(GList*, gid_apache.arrow22.expression.Expression, GidOwnership.None)(_arguments);
-    _cretval = garrow_call_expression_new(_function_, _arguments, options ? cast(GArrowFunctionOptions*)options._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowCallExpression* _cretval;
+      const(char)* _function_ = function_.toCString!(No.Malloc, No.Nullable);
+      auto _arguments = gListFromD!(gid_apache.arrow22.expression.Expression)(arguments);
+      scope(exit) containerFree!(GList*, gid_apache.arrow22.expression.Expression, GidOwnership.None)(_arguments);
+      _cretval = garrow_call_expression_new(_function_, _arguments, options ? cast(GArrowFunctionOptions*)options._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

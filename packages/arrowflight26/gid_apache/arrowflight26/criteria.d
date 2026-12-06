@@ -11,6 +11,7 @@ import gid_apache.arrowflight26.c.types;
 import gid_apache.arrowflight26.types;
 
 /** */
+@gidGir("Criteria", "CriteriaClass")
 class Criteria : gid.gobject2.object.ObjectWrap
 {
 
@@ -18,6 +19,15 @@ class Criteria : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -76,9 +86,16 @@ class Criteria : gid.gobject2.object.ObjectWrap
   /** */
   this(gid.glib2.bytes.Bytes expression) nothrow
   {
-    GAFlightCriteria* _cretval;
-    _cretval = gaflight_criteria_new(expression ? cast(GBytes*)expression._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GAFlightCriteria* _cretval;
+      _cretval = gaflight_criteria_new(expression ? cast(GBytes*)expression._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

@@ -11,6 +11,7 @@ import gid_apache.arrow26.primitive_array;
 import gid_apache.arrow26.types;
 
 /** */
+@gidGir("NumericArray", "NumericArrayClass")
 class NumericArray : gid_apache.arrow26.primitive_array.PrimitiveArray
 {
 
@@ -18,6 +19,15 @@ class NumericArray : gid_apache.arrow26.primitive_array.PrimitiveArray
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

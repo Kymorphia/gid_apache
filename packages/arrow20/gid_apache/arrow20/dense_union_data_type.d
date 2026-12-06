@@ -11,6 +11,7 @@ import gid_apache.arrow20.types;
 import gid_apache.arrow20.union_data_type;
 
 /** */
+@gidGir("DenseUnionDataType", "DenseUnionDataTypeClass")
 class DenseUnionDataType : gid_apache.arrow20.union_data_type.UnionDataType
 {
 
@@ -18,6 +19,15 @@ class DenseUnionDataType : gid_apache.arrow20.union_data_type.UnionDataType
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -57,16 +67,23 @@ class DenseUnionDataType : gid_apache.arrow20.union_data_type.UnionDataType
   /** */
   this(gid_apache.arrow20.field.Field[] fields, byte[] typeCodes) nothrow
   {
-    GArrowDenseUnionDataType* _cretval;
-    auto _fields = gListFromD!(gid_apache.arrow20.field.Field)(fields);
-    scope(exit) containerFree!(GList*, gid_apache.arrow20.field.Field, GidOwnership.None)(_fields);
-    size_t _nTypeCodes;
-    if (typeCodes)
-      _nTypeCodes = cast(size_t)typeCodes.length;
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowDenseUnionDataType* _cretval;
+      auto _fields = gListFromD!(gid_apache.arrow20.field.Field)(fields);
+      scope(exit) containerFree!(GList*, gid_apache.arrow20.field.Field, GidOwnership.None)(_fields);
+      size_t _nTypeCodes;
+      if (typeCodes)
+        _nTypeCodes = cast(size_t)typeCodes.length;
 
-    auto _typeCodes = cast(byte*)typeCodes.ptr;
-    _cretval = garrow_dense_union_data_type_new(_fields, _typeCodes, _nTypeCodes);
-    this(_cretval, Yes.Take);
+      auto _typeCodes = cast(byte*)typeCodes.ptr;
+      _cretval = garrow_dense_union_data_type_new(_fields, _typeCodes, _nTypeCodes);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

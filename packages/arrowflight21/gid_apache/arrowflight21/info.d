@@ -15,6 +15,7 @@ import gid_apache.arrowflight21.endpoint;
 import gid_apache.arrowflight21.types;
 
 /** */
+@gidGir("Info", "InfoClass")
 class Info : gid.gobject2.object.ObjectWrap
 {
 
@@ -22,6 +23,15 @@ class Info : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -61,14 +71,21 @@ class Info : gid.gobject2.object.ObjectWrap
   /** */
   this(gid_apache.arrow21.schema.Schema schema, gid_apache.arrowflight21.descriptor.Descriptor descriptor, gid_apache.arrowflight21.endpoint.Endpoint[] endpoints, long totalRecords, long totalBytes)
   {
-    GAFlightInfo* _cretval;
-    auto _endpoints = gListFromD!(gid_apache.arrowflight21.endpoint.Endpoint)(endpoints);
-    scope(exit) containerFree!(GList*, gid_apache.arrowflight21.endpoint.Endpoint, GidOwnership.None)(_endpoints);
-    GError *_err;
-    _cretval = gaflight_info_new(schema ? cast(GArrowSchema*)schema._cPtr(No.Dup) : null, descriptor ? cast(GAFlightDescriptor*)descriptor._cPtr(No.Dup) : null, _endpoints, totalRecords, totalBytes, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GAFlightInfo* _cretval;
+      auto _endpoints = gListFromD!(gid_apache.arrowflight21.endpoint.Endpoint)(endpoints);
+      scope(exit) containerFree!(GList*, gid_apache.arrowflight21.endpoint.Endpoint, GidOwnership.None)(_endpoints);
+      GError *_err;
+      _cretval = gaflight_info_new(schema ? cast(GArrowSchema*)schema._cPtr(No.Dup) : null, descriptor ? cast(GAFlightDescriptor*)descriptor._cPtr(No.Dup) : null, _endpoints, totalRecords, totalBytes, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

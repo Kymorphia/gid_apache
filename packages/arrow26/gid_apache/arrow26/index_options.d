@@ -12,6 +12,7 @@ import gid_apache.arrow26.scalar;
 import gid_apache.arrow26.types;
 
 /** */
+@gidGir("IndexOptions", "IndexOptionsClass")
 class IndexOptions : gid_apache.arrow26.function_options.FunctionOptions
 {
 
@@ -77,9 +78,16 @@ class IndexOptions : gid_apache.arrow26.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowIndexOptions* _cretval;
-    _cretval = garrow_index_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowIndexOptions* _cretval;
+      _cretval = garrow_index_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

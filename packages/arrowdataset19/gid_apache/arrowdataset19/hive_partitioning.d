@@ -14,6 +14,7 @@ import gid_apache.arrowdataset19.key_value_partitioning;
 import gid_apache.arrowdataset19.types;
 
 /** */
+@gidGir("HivePartitioning", "HivePartitioningClass")
 class HivePartitioning : gid_apache.arrowdataset19.key_value_partitioning.KeyValuePartitioning
 {
 
@@ -21,6 +22,15 @@ class HivePartitioning : gid_apache.arrowdataset19.key_value_partitioning.KeyVal
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -60,14 +70,21 @@ class HivePartitioning : gid_apache.arrowdataset19.key_value_partitioning.KeyVal
   /** */
   this(gid_apache.arrow19.schema.Schema schema, gid_apache.arrow19.array.Array[] dictionaries = null, gid_apache.arrowdataset19.hive_partitioning_options.HivePartitioningOptions options = null)
   {
-    GADatasetHivePartitioning* _cretval;
-    auto _dictionaries = gListFromD!(gid_apache.arrow19.array.Array)(dictionaries);
-    scope(exit) containerFree!(GList*, gid_apache.arrow19.array.Array, GidOwnership.None)(_dictionaries);
-    GError *_err;
-    _cretval = gadataset_hive_partitioning_new(schema ? cast(GArrowSchema*)schema._cPtr(No.Dup) : null, _dictionaries, options ? cast(GADatasetHivePartitioningOptions*)options._cPtr(No.Dup) : null, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GADatasetHivePartitioning* _cretval;
+      auto _dictionaries = gListFromD!(gid_apache.arrow19.array.Array)(dictionaries);
+      scope(exit) containerFree!(GList*, gid_apache.arrow19.array.Array, GidOwnership.None)(_dictionaries);
+      GError *_err;
+      _cretval = gadataset_hive_partitioning_new(schema ? cast(GArrowSchema*)schema._cPtr(No.Dup) : null, _dictionaries, options ? cast(GADatasetHivePartitioningOptions*)options._cPtr(No.Dup) : null, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

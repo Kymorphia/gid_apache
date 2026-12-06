@@ -12,6 +12,7 @@ import gid_apache.arrow26.fixed_width_data_type;
 import gid_apache.arrow26.types;
 
 /** */
+@gidGir("RunEndEncodedDataType", "RunEndEncodedDataTypeClass")
 class RunEndEncodedDataType : gid_apache.arrow26.fixed_width_data_type.FixedWidthDataType
 {
 
@@ -19,6 +20,15 @@ class RunEndEncodedDataType : gid_apache.arrow26.fixed_width_data_type.FixedWidt
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -58,9 +68,16 @@ class RunEndEncodedDataType : gid_apache.arrow26.fixed_width_data_type.FixedWidt
   /** */
   this(gid_apache.arrow26.data_type.DataType runEndDataType, gid_apache.arrow26.data_type.DataType valueDataType) nothrow
   {
-    GArrowRunEndEncodedDataType* _cretval;
-    _cretval = garrow_run_end_encoded_data_type_new(runEndDataType ? cast(GArrowDataType*)runEndDataType._cPtr(No.Dup) : null, valueDataType ? cast(GArrowDataType*)valueDataType._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowRunEndEncodedDataType* _cretval;
+      _cretval = garrow_run_end_encoded_data_type_new(runEndDataType ? cast(GArrowDataType*)runEndDataType._cPtr(No.Dup) : null, valueDataType ? cast(GArrowDataType*)valueDataType._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

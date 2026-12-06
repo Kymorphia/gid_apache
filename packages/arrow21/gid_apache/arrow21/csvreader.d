@@ -14,6 +14,7 @@ import gid_apache.arrow21.table;
 import gid_apache.arrow21.types;
 
 /** */
+@gidGir("CSVReader", "CSVReaderClass")
 class CSVReader : gid.gobject2.object.ObjectWrap
 {
 
@@ -21,6 +22,15 @@ class CSVReader : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -66,12 +76,19 @@ class CSVReader : gid.gobject2.object.ObjectWrap
   /** */
   this(gid_apache.arrow21.input_stream.InputStream input, gid_apache.arrow21.csvread_options.CSVReadOptions options = null)
   {
-    GArrowCSVReader* _cretval;
-    GError *_err;
-    _cretval = garrow_csv_reader_new(input ? cast(GArrowInputStream*)input._cPtr(No.Dup) : null, options ? cast(GArrowCSVReadOptions*)options._cPtr(No.Dup) : null, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowCSVReader* _cretval;
+      GError *_err;
+      _cretval = garrow_csv_reader_new(input ? cast(GArrowInputStream*)input._cPtr(No.Dup) : null, options ? cast(GArrowCSVReadOptions*)options._cPtr(No.Dup) : null, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

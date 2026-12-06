@@ -11,6 +11,7 @@ import gid_apache.arrow21.c.types;
 import gid_apache.arrow21.types;
 
 /** */
+@gidGir("StringArrayBuilder", "StringArrayBuilderClass")
 class StringArrayBuilder : gid_apache.arrow21.binary_array_builder.BinaryArrayBuilder
 {
 
@@ -57,9 +58,16 @@ class StringArrayBuilder : gid_apache.arrow21.binary_array_builder.BinaryArrayBu
   /** */
   this() nothrow
   {
-    GArrowStringArrayBuilder* _cretval;
-    _cretval = garrow_string_array_builder_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowStringArrayBuilder* _cretval;
+      _cretval = garrow_string_array_builder_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   alias append = gid_apache.arrow21.binary_array_builder.BinaryArrayBuilder.append;

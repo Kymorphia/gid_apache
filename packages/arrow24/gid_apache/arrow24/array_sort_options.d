@@ -11,6 +11,7 @@ import gid_apache.arrow24.function_options;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("ArraySortOptions", "ArraySortOptionsClass")
 class ArraySortOptions : gid_apache.arrow24.function_options.FunctionOptions
 {
 
@@ -18,6 +19,15 @@ class ArraySortOptions : gid_apache.arrow24.function_options.FunctionOptions
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -76,9 +86,16 @@ class ArraySortOptions : gid_apache.arrow24.function_options.FunctionOptions
   /** */
   this(gid_apache.arrow24.types.SortOrder order) nothrow
   {
-    GArrowArraySortOptions* _cretval;
-    _cretval = garrow_array_sort_options_new(order);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowArraySortOptions* _cretval;
+      _cretval = garrow_array_sort_options_new(order);
+      this(_cretval, Yes.Take);
+    }
   }
 
   alias equal = gid_apache.arrow24.function_options.FunctionOptions.equal;

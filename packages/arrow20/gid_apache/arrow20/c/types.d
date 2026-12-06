@@ -5,12 +5,22 @@ public import gid.core.basictypes;
 public import gid.gobject2.c.types;
 public import gid.gio2.c.types;
 
+/// GIR namespace of the binding (used to export D-defined GObject types to GIR)
+enum string _gidGirNamespace = "Arrow";
+
+/// GIR namespace version of the binding
+enum string _gidGirVersion = "20.0";
+
+/// C headers of the binding library (included by the C headers of D libraries using its types)
+enum string[] _gidGirCIncludes = ["arrow-glib/arrow-glib.h"];
+
 /** */
 alias GArrowTimePoint = long;
 
 /**
     They are corresponding to `arrow::Compression::type` values.
 */
+@gidGir("CompressionType")
 enum GArrowCompressionType
 {
   /**
@@ -57,6 +67,7 @@ enum GArrowCompressionType
 /**
     They correspond to the values of `arrow::compute::CountOptions::CountMode`.
 */
+@gidGir("CountMode")
 enum GArrowCountMode
 {
   /**
@@ -80,6 +91,7 @@ enum GArrowCountMode
     
     They are corresponding to `arrow::Status` values.
 */
+@gidGir("Error")
 enum GArrowError
 {
   /**
@@ -159,6 +171,7 @@ enum GArrowError
 /**
     They are corresponding to `arrow::io::FileMode::type` values.
 */
+@gidGir("FileMode")
 enum GArrowFileMode
 {
   /**
@@ -180,6 +193,7 @@ enum GArrowFileMode
 /**
     They are corresponding to `arrow::fs::FileType` values.
 */
+@gidGir("FileType")
 enum GArrowFileType
 {
   /**
@@ -207,6 +221,7 @@ enum GArrowFileType
     They are corresponding to
     `arrow::compute::FilterOptions::NullSelectionBehavior` values.
 */
+@gidGir("FilterNullSelectionBehavior")
 enum GArrowFilterNullSelectionBehavior
 {
   /**
@@ -225,6 +240,7 @@ enum GArrowFilterNullSelectionBehavior
     
     Since 7.0.0
 */
+@gidGir("IntervalType")
 enum GArrowIntervalType
 {
   /**
@@ -248,6 +264,7 @@ enum GArrowIntervalType
 /**
     They are corresponding to `arrow::json::UnexpectedFieldBehavior` values.
 */
+@gidGir("JSONReadUnexpectedFieldBehavior")
 enum GArrowJSONReadUnexpectedFieldBehavior
 {
   /**
@@ -269,6 +286,7 @@ enum GArrowJSONReadUnexpectedFieldBehavior
 /**
     They correspond to the values of `arrow::compute::JoinType`.
 */
+@gidGir("JoinType")
 enum GArrowJoinType
 {
   /** */
@@ -300,6 +318,7 @@ enum GArrowJoinType
     They are corresponding to `arrow::ipc::MetadataVersion::type`
     values.
 */
+@gidGir("MetadataVersion")
 enum GArrowMetadataVersion
 {
   /**
@@ -321,6 +340,7 @@ enum GArrowMetadataVersion
 /**
     They are corresponding to `arrow::compute::NullPlacement` values.
 */
+@gidGir("NullPlacement")
 enum GArrowNullPlacement
 {
   /**
@@ -340,6 +360,7 @@ enum GArrowNullPlacement
     They correspond to the values of
     `arrow::compute::QuantileOptions::Interpolation`.
 */
+@gidGir("QuantileInterpolation")
 enum GArrowQuantileInterpolation
 {
   /**
@@ -369,6 +390,7 @@ enum GArrowQuantileInterpolation
 }
 
 /** */
+@gidGir("RankTiebreaker")
 enum GArrowRankTiebreaker
 {
   /** */
@@ -387,6 +409,7 @@ enum GArrowRankTiebreaker
 /**
     They correspond to the values of `arrow::compute::RoundMode`.
 */
+@gidGir("RoundMode")
 enum GArrowRoundMode
 {
   /** */
@@ -444,6 +467,7 @@ enum GArrowRoundMode
 /**
     They are corresponding to `arrow::fs::S3LogLevel` values.
 */
+@gidGir("S3LogLevel")
 enum GArrowS3LogLevel
 {
   /**
@@ -485,6 +509,7 @@ enum GArrowS3LogLevel
 /**
     They are corresponding to `arrow::compute::SortOrder` values.
 */
+@gidGir("SortOrder")
 enum GArrowSortOrder
 {
   /**
@@ -501,6 +526,7 @@ enum GArrowSortOrder
 /**
     They are corresponding to `arrow::TimeUnit::type` values.
 */
+@gidGir("TimeUnit")
 enum GArrowTimeUnit
 {
   /**
@@ -527,6 +553,7 @@ enum GArrowTimeUnit
 /**
     They are corresponding to `arrow::Type::type` values.
 */
+@gidGir("Type")
 enum GArrowType
 {
   /**
@@ -757,6 +784,7 @@ enum GArrowType
 /**
     They correspond to the values of `arrow::compute::Utf8NormalizeOptions::Form`.
 */
+@gidGir("UTF8NormalizeForm")
 enum GArrowUTF8NormalizeForm
 {
   /**
@@ -2159,6 +2187,7 @@ struct GArrowFileInputStreamClass
 }
 
 /** */
+@gidGir("FileInterface")
 struct GArrowFileInterface;
 
 /** */
@@ -3579,6 +3608,7 @@ struct GArrowReadOptionsClass
 struct GArrowReadable;
 
 /** */
+@gidGir("ReadableInterface")
 struct GArrowReadableInterface;
 
 /** */
@@ -4941,9 +4971,11 @@ struct GArrowWritable;
 struct GArrowWritableFile;
 
 /** */
+@gidGir("WritableFileInterface")
 struct GArrowWritableFileInterface;
 
 /** */
+@gidGir("WritableInterface")
 struct GArrowWritableInterface;
 
 /** */

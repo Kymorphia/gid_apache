@@ -10,6 +10,7 @@ import gid_apache.arrow19.c.types;
 import gid_apache.arrow19.types;
 
 /** */
+@gidGir("NullArray", "NullArrayClass")
 class NullArray : gid_apache.arrow19.array.Array
 {
 
@@ -17,6 +18,15 @@ class NullArray : gid_apache.arrow19.array.Array
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -56,9 +66,16 @@ class NullArray : gid_apache.arrow19.array.Array
   /** */
   this(long length) nothrow
   {
-    GArrowNullArray* _cretval;
-    _cretval = garrow_null_array_new(length);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowNullArray* _cretval;
+      _cretval = garrow_null_array_new(length);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

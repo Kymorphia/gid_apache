@@ -11,6 +11,7 @@ import gid_apache.arrow22.large_list_array;
 import gid_apache.arrow22.types;
 
 /** */
+@gidGir("LargeListScalar", "LargeListScalarClass")
 class LargeListScalar : gid_apache.arrow22.base_list_scalar.BaseListScalar
 {
 
@@ -18,6 +19,15 @@ class LargeListScalar : gid_apache.arrow22.base_list_scalar.BaseListScalar
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -57,9 +67,16 @@ class LargeListScalar : gid_apache.arrow22.base_list_scalar.BaseListScalar
   /** */
   this(gid_apache.arrow22.large_list_array.LargeListArray value) nothrow
   {
-    GArrowLargeListScalar* _cretval;
-    _cretval = garrow_large_list_scalar_new(value ? cast(GArrowLargeListArray*)value._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowLargeListScalar* _cretval;
+      _cretval = garrow_large_list_scalar_new(value ? cast(GArrowLargeListArray*)value._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

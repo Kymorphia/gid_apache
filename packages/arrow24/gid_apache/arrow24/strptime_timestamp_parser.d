@@ -10,6 +10,7 @@ import gid_apache.arrow24.timestamp_parser;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("StrptimeTimestampParser", "StrptimeTimestampParserClass")
 class StrptimeTimestampParser : gid_apache.arrow24.timestamp_parser.TimestampParser
 {
 
@@ -17,6 +18,15 @@ class StrptimeTimestampParser : gid_apache.arrow24.timestamp_parser.TimestampPar
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -56,10 +66,17 @@ class StrptimeTimestampParser : gid_apache.arrow24.timestamp_parser.TimestampPar
   /** */
   this(string format) nothrow
   {
-    GArrowStrptimeTimestampParser* _cretval;
-    const(char)* _format = format.toCString!(No.Malloc, No.Nullable);
-    _cretval = garrow_strptime_timestamp_parser_new(_format);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowStrptimeTimestampParser* _cretval;
+      const(char)* _format = format.toCString!(No.Malloc, No.Nullable);
+      _cretval = garrow_strptime_timestamp_parser_new(_format);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

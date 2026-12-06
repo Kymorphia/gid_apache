@@ -12,6 +12,7 @@ import gid_apache.arrow21.c.types;
 import gid_apache.arrow21.types;
 
 /** */
+@gidGir("BinaryViewArray", "BinaryViewArrayClass")
 class BinaryViewArray : gid_apache.arrow21.array.Array
 {
 
@@ -19,6 +20,15 @@ class BinaryViewArray : gid_apache.arrow21.array.Array
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -58,11 +68,18 @@ class BinaryViewArray : gid_apache.arrow21.array.Array
   /** */
   this(long length, gid_apache.arrow21.buffer.Buffer views, gid_apache.arrow21.buffer.Buffer[] dataBuffers, gid_apache.arrow21.buffer.Buffer nullBitmap, long nNulls, long offset) nothrow
   {
-    GArrowBinaryViewArray* _cretval;
-    auto _dataBuffers = gListFromD!(gid_apache.arrow21.buffer.Buffer)(dataBuffers);
-    scope(exit) containerFree!(GList*, gid_apache.arrow21.buffer.Buffer, GidOwnership.None)(_dataBuffers);
-    _cretval = garrow_binary_view_array_new(length, views ? cast(GArrowBuffer*)views._cPtr(No.Dup) : null, _dataBuffers, nullBitmap ? cast(GArrowBuffer*)nullBitmap._cPtr(No.Dup) : null, nNulls, offset);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowBinaryViewArray* _cretval;
+      auto _dataBuffers = gListFromD!(gid_apache.arrow21.buffer.Buffer)(dataBuffers);
+      scope(exit) containerFree!(GList*, gid_apache.arrow21.buffer.Buffer, GidOwnership.None)(_dataBuffers);
+      _cretval = garrow_binary_view_array_new(length, views ? cast(GArrowBuffer*)views._cPtr(No.Dup) : null, _dataBuffers, nullBitmap ? cast(GArrowBuffer*)nullBitmap._cPtr(No.Dup) : null, nNulls, offset);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

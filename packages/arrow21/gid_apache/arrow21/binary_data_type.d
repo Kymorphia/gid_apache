@@ -10,6 +10,7 @@ import gid_apache.arrow21.data_type;
 import gid_apache.arrow21.types;
 
 /** */
+@gidGir("BinaryDataType", "BinaryDataTypeClass")
 class BinaryDataType : gid_apache.arrow21.data_type.DataType
 {
 
@@ -56,9 +57,16 @@ class BinaryDataType : gid_apache.arrow21.data_type.DataType
   /** */
   this() nothrow
   {
-    GArrowBinaryDataType* _cretval;
-    _cretval = garrow_binary_data_type_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowBinaryDataType* _cretval;
+      _cretval = garrow_binary_data_type_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

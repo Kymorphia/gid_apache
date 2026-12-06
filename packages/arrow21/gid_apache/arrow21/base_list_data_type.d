@@ -12,6 +12,7 @@ import gid_apache.arrow21.field;
 import gid_apache.arrow21.types;
 
 /** */
+@gidGir("BaseListDataType", "BaseListDataTypeClass")
 class BaseListDataType : gid_apache.arrow21.data_type.DataType
 {
 
@@ -19,6 +20,15 @@ class BaseListDataType : gid_apache.arrow21.data_type.DataType
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

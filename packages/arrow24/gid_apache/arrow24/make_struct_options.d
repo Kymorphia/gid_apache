@@ -10,6 +10,7 @@ import gid_apache.arrow24.function_options;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("MakeStructOptions", "MakeStructOptionsClass")
 class MakeStructOptions : gid_apache.arrow24.function_options.FunctionOptions
 {
 
@@ -56,9 +57,16 @@ class MakeStructOptions : gid_apache.arrow24.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowMakeStructOptions* _cretval;
-    _cretval = garrow_make_struct_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowMakeStructOptions* _cretval;
+      _cretval = garrow_make_struct_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /**

@@ -15,6 +15,7 @@ import gid_apache.arrow23.c.types;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("BinaryDictionaryArrayBuilder", "BinaryDictionaryArrayBuilderClass")
 class BinaryDictionaryArrayBuilder : gid_apache.arrow23.array_builder.ArrayBuilder
 {
 
@@ -61,9 +62,16 @@ class BinaryDictionaryArrayBuilder : gid_apache.arrow23.array_builder.ArrayBuild
   /** */
   this() nothrow
   {
-    GArrowBinaryDictionaryArrayBuilder* _cretval;
-    _cretval = garrow_binary_dictionary_array_builder_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowBinaryDictionaryArrayBuilder* _cretval;
+      _cretval = garrow_binary_dictionary_array_builder_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

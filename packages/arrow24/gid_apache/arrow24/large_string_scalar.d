@@ -11,6 +11,7 @@ import gid_apache.arrow24.c.types;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("LargeStringScalar", "LargeStringScalarClass")
 class LargeStringScalar : gid_apache.arrow24.base_binary_scalar.BaseBinaryScalar
 {
 
@@ -18,6 +19,15 @@ class LargeStringScalar : gid_apache.arrow24.base_binary_scalar.BaseBinaryScalar
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -57,9 +67,16 @@ class LargeStringScalar : gid_apache.arrow24.base_binary_scalar.BaseBinaryScalar
   /** */
   this(gid_apache.arrow24.buffer.Buffer value) nothrow
   {
-    GArrowLargeStringScalar* _cretval;
-    _cretval = garrow_large_string_scalar_new(value ? cast(GArrowBuffer*)value._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowLargeStringScalar* _cretval;
+      _cretval = garrow_large_string_scalar_new(value ? cast(GArrowBuffer*)value._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

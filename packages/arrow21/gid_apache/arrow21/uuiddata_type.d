@@ -11,6 +11,7 @@ import gid_apache.arrow21.extension_data_type;
 import gid_apache.arrow21.types;
 
 /** */
+@gidGir("UUIDDataType", "UUIDDataTypeClass")
 class UUIDDataType : gid_apache.arrow21.extension_data_type.ExtensionDataType
 {
 
@@ -57,12 +58,19 @@ class UUIDDataType : gid_apache.arrow21.extension_data_type.ExtensionDataType
   /** */
   this()
   {
-    GArrowUUIDDataType* _cretval;
-    GError *_err;
-    _cretval = garrow_uuid_data_type_new(&_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowUUIDDataType* _cretval;
+      GError *_err;
+      _cretval = garrow_uuid_data_type_new(&_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

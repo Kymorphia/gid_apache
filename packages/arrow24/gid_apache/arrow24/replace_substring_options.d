@@ -11,6 +11,7 @@ import gid_apache.arrow24.function_options;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("ReplaceSubstringOptions", "ReplaceSubstringOptionsClass")
 class ReplaceSubstringOptions : gid_apache.arrow24.function_options.FunctionOptions
 {
 
@@ -114,9 +115,16 @@ class ReplaceSubstringOptions : gid_apache.arrow24.function_options.FunctionOpti
   /** */
   this() nothrow
   {
-    GArrowReplaceSubstringOptions* _cretval;
-    _cretval = garrow_replace_substring_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowReplaceSubstringOptions* _cretval;
+      _cretval = garrow_replace_substring_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

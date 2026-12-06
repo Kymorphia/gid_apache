@@ -14,6 +14,7 @@ import gid_apache.arrow19.string_array;
 import gid_apache.arrow19.types;
 
 /** */
+@gidGir("StringDictionaryArrayBuilder", "StringDictionaryArrayBuilderClass")
 class StringDictionaryArrayBuilder : gid_apache.arrow19.array_builder.ArrayBuilder
 {
 
@@ -60,9 +61,16 @@ class StringDictionaryArrayBuilder : gid_apache.arrow19.array_builder.ArrayBuild
   /** */
   this() nothrow
   {
-    GArrowStringDictionaryArrayBuilder* _cretval;
-    _cretval = garrow_string_dictionary_array_builder_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowStringDictionaryArrayBuilder* _cretval;
+      _cretval = garrow_string_dictionary_array_builder_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

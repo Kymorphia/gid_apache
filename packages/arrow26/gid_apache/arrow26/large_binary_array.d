@@ -13,6 +13,7 @@ import gid_apache.arrow26.c.types;
 import gid_apache.arrow26.types;
 
 /** */
+@gidGir("LargeBinaryArray", "LargeBinaryArrayClass")
 class LargeBinaryArray : gid_apache.arrow26.array.Array
 {
 
@@ -20,6 +21,15 @@ class LargeBinaryArray : gid_apache.arrow26.array.Array
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -59,9 +69,16 @@ class LargeBinaryArray : gid_apache.arrow26.array.Array
   /** */
   this(long length, gid_apache.arrow26.buffer.Buffer valueOffsets, gid_apache.arrow26.buffer.Buffer valueData, gid_apache.arrow26.buffer.Buffer nullBitmap, long nNulls) nothrow
   {
-    GArrowLargeBinaryArray* _cretval;
-    _cretval = garrow_large_binary_array_new(length, valueOffsets ? cast(GArrowBuffer*)valueOffsets._cPtr(No.Dup) : null, valueData ? cast(GArrowBuffer*)valueData._cPtr(No.Dup) : null, nullBitmap ? cast(GArrowBuffer*)nullBitmap._cPtr(No.Dup) : null, nNulls);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowLargeBinaryArray* _cretval;
+      _cretval = garrow_large_binary_array_new(length, valueOffsets ? cast(GArrowBuffer*)valueOffsets._cPtr(No.Dup) : null, valueData ? cast(GArrowBuffer*)valueData._cPtr(No.Dup) : null, nullBitmap ? cast(GArrowBuffer*)nullBitmap._cPtr(No.Dup) : null, nNulls);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

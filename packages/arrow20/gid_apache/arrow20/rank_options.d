@@ -12,6 +12,7 @@ import gid_apache.arrow20.sort_key;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("RankOptions", "RankOptionsClass")
 class RankOptions : gid_apache.arrow20.function_options.FunctionOptions
 {
 
@@ -96,9 +97,16 @@ class RankOptions : gid_apache.arrow20.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowRankOptions* _cretval;
-    _cretval = garrow_rank_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowRankOptions* _cretval;
+      _cretval = garrow_rank_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /**

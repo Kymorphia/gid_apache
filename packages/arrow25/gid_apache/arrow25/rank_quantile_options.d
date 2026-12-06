@@ -12,6 +12,7 @@ import gid_apache.arrow25.sort_key;
 import gid_apache.arrow25.types;
 
 /** */
+@gidGir("RankQuantileOptions", "RankQuantileOptionsClass")
 class RankQuantileOptions : gid_apache.arrow25.function_options.FunctionOptions
 {
 
@@ -77,9 +78,16 @@ class RankQuantileOptions : gid_apache.arrow25.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowRankQuantileOptions* _cretval;
-    _cretval = garrow_rank_quantile_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowRankQuantileOptions* _cretval;
+      _cretval = garrow_rank_quantile_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /**

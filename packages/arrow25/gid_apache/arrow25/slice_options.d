@@ -11,6 +11,7 @@ import gid_apache.arrow25.function_options;
 import gid_apache.arrow25.types;
 
 /** */
+@gidGir("SliceOptions", "SliceOptionsClass")
 class SliceOptions : gid_apache.arrow25.function_options.FunctionOptions
 {
 
@@ -114,9 +115,16 @@ class SliceOptions : gid_apache.arrow25.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowSliceOptions* _cretval;
-    _cretval = garrow_slice_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowSliceOptions* _cretval;
+      _cretval = garrow_slice_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

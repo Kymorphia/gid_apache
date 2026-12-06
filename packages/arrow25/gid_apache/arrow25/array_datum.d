@@ -12,6 +12,7 @@ import gid_apache.arrow25.datum;
 import gid_apache.arrow25.types;
 
 /** */
+@gidGir("ArrayDatum", "ArrayDatumClass")
 class ArrayDatum : gid_apache.arrow25.datum.Datum
 {
 
@@ -19,6 +20,15 @@ class ArrayDatum : gid_apache.arrow25.datum.Datum
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -64,9 +74,16 @@ class ArrayDatum : gid_apache.arrow25.datum.Datum
   /** */
   this(gid_apache.arrow25.array.Array value) nothrow
   {
-    GArrowArrayDatum* _cretval;
-    _cretval = garrow_array_datum_new(value ? cast(GArrowArray*)value._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowArrayDatum* _cretval;
+      _cretval = garrow_array_datum_new(value ? cast(GArrowArray*)value._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

@@ -12,6 +12,7 @@ import gid_apache.arrow26.types;
 import gid_apache.arrow26.union_scalar;
 
 /** */
+@gidGir("DenseUnionScalar", "DenseUnionScalarClass")
 class DenseUnionScalar : gid_apache.arrow26.union_scalar.UnionScalar
 {
 
@@ -19,6 +20,15 @@ class DenseUnionScalar : gid_apache.arrow26.union_scalar.UnionScalar
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -58,9 +68,16 @@ class DenseUnionScalar : gid_apache.arrow26.union_scalar.UnionScalar
   /** */
   this(gid_apache.arrow26.dense_union_data_type.DenseUnionDataType dataType, byte typeCode, gid_apache.arrow26.scalar.Scalar value) nothrow
   {
-    GArrowDenseUnionScalar* _cretval;
-    _cretval = garrow_dense_union_scalar_new(dataType ? cast(GArrowDenseUnionDataType*)dataType._cPtr(No.Dup) : null, typeCode, value ? cast(GArrowScalar*)value._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowDenseUnionScalar* _cretval;
+      _cretval = garrow_dense_union_scalar_new(dataType ? cast(GArrowDenseUnionDataType*)dataType._cPtr(No.Dup) : null, typeCode, value ? cast(GArrowScalar*)value._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

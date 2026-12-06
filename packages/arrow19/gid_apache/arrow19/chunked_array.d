@@ -17,6 +17,7 @@ import gid_apache.arrow19.types;
 import gid_apache.arrow19.uint64_array;
 
 /** */
+@gidGir("ChunkedArray", "ChunkedArrayClass")
 class ChunkedArray : gid.gobject2.object.ObjectWrap
 {
 
@@ -24,6 +25,15 @@ class ChunkedArray : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -63,14 +73,21 @@ class ChunkedArray : gid.gobject2.object.ObjectWrap
   /** */
   this(gid_apache.arrow19.array.Array[] chunks)
   {
-    GArrowChunkedArray* _cretval;
-    auto _chunks = gListFromD!(gid_apache.arrow19.array.Array)(chunks);
-    scope(exit) containerFree!(GList*, gid_apache.arrow19.array.Array, GidOwnership.None)(_chunks);
-    GError *_err;
-    _cretval = garrow_chunked_array_new(_chunks, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowChunkedArray* _cretval;
+      auto _chunks = gListFromD!(gid_apache.arrow19.array.Array)(chunks);
+      scope(exit) containerFree!(GList*, gid_apache.arrow19.array.Array, GidOwnership.None)(_chunks);
+      GError *_err;
+      _cretval = garrow_chunked_array_new(_chunks, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

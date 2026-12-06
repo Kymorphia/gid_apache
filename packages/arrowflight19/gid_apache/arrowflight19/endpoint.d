@@ -12,6 +12,7 @@ import gid_apache.arrowflight19.ticket;
 import gid_apache.arrowflight19.types;
 
 /** */
+@gidGir("Endpoint", "EndpointClass")
 class Endpoint : gid.gobject2.object.ObjectWrap
 {
 
@@ -19,6 +20,15 @@ class Endpoint : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -67,11 +77,18 @@ class Endpoint : gid.gobject2.object.ObjectWrap
   /** */
   this(gid_apache.arrowflight19.ticket.Ticket ticket, gid_apache.arrowflight19.location.Location[] locations) nothrow
   {
-    GAFlightEndpoint* _cretval;
-    auto _locations = gListFromD!(gid_apache.arrowflight19.location.Location)(locations);
-    scope(exit) containerFree!(GList*, gid_apache.arrowflight19.location.Location, GidOwnership.None)(_locations);
-    _cretval = gaflight_endpoint_new(ticket ? cast(GAFlightTicket*)ticket._cPtr(No.Dup) : null, _locations);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GAFlightEndpoint* _cretval;
+      auto _locations = gListFromD!(gid_apache.arrowflight19.location.Location)(locations);
+      scope(exit) containerFree!(GList*, gid_apache.arrowflight19.location.Location, GidOwnership.None)(_locations);
+      _cretval = gaflight_endpoint_new(ticket ? cast(GAFlightTicket*)ticket._cPtr(No.Dup) : null, _locations);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

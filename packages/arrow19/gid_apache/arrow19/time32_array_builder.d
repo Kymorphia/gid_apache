@@ -12,6 +12,7 @@ import gid_apache.arrow19.time32_data_type;
 import gid_apache.arrow19.types;
 
 /** */
+@gidGir("Time32ArrayBuilder", "Time32ArrayBuilderClass")
 class Time32ArrayBuilder : gid_apache.arrow19.array_builder.ArrayBuilder
 {
 
@@ -19,6 +20,15 @@ class Time32ArrayBuilder : gid_apache.arrow19.array_builder.ArrayBuilder
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -58,9 +68,16 @@ class Time32ArrayBuilder : gid_apache.arrow19.array_builder.ArrayBuilder
   /** */
   this(gid_apache.arrow19.time32_data_type.Time32DataType dataType) nothrow
   {
-    GArrowTime32ArrayBuilder* _cretval;
-    _cretval = garrow_time32_array_builder_new(dataType ? cast(GArrowTime32DataType*)dataType._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowTime32ArrayBuilder* _cretval;
+      _cretval = garrow_time32_array_builder_new(dataType ? cast(GArrowTime32DataType*)dataType._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

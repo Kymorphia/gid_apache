@@ -9,7 +9,7 @@
   "importPaths": ["."],
   "sourcePaths": ["gid_apache"],
   "dependencies": {
-    "gid:gio2": "~>0.9.17",
-    "gid:glib2": "~>0.9.17"
+    "gid:gio2": "~>0.9.18",
+    "gid:glib2": "~>0.9.18"
   }
 }

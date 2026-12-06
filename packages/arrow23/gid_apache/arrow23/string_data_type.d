@@ -10,6 +10,7 @@ import gid_apache.arrow23.data_type;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("StringDataType", "StringDataTypeClass")
 class StringDataType : gid_apache.arrow23.data_type.DataType
 {
 
@@ -56,9 +57,16 @@ class StringDataType : gid_apache.arrow23.data_type.DataType
   /** */
   this() nothrow
   {
-    GArrowStringDataType* _cretval;
-    _cretval = garrow_string_data_type_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowStringDataType* _cretval;
+      _cretval = garrow_string_data_type_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

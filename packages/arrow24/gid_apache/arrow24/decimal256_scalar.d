@@ -13,6 +13,7 @@ import gid_apache.arrow24.scalar;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("Decimal256Scalar", "Decimal256ScalarClass")
 class Decimal256Scalar : gid_apache.arrow24.scalar.Scalar
 {
 
@@ -20,6 +21,15 @@ class Decimal256Scalar : gid_apache.arrow24.scalar.Scalar
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -59,9 +69,16 @@ class Decimal256Scalar : gid_apache.arrow24.scalar.Scalar
   /** */
   this(gid_apache.arrow24.decimal256_data_type.Decimal256DataType dataType, gid_apache.arrow24.decimal256.Decimal256 value) nothrow
   {
-    GArrowDecimal256Scalar* _cretval;
-    _cretval = garrow_decimal256_scalar_new(dataType ? cast(GArrowDecimal256DataType*)dataType._cPtr(No.Dup) : null, value ? cast(GArrowDecimal256*)value._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowDecimal256Scalar* _cretval;
+      _cretval = garrow_decimal256_scalar_new(dataType ? cast(GArrowDecimal256DataType*)dataType._cPtr(No.Dup) : null, value ? cast(GArrowDecimal256*)value._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

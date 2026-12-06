@@ -2,9 +2,11 @@
 module gid_apache.arrowflight23.servable_mixin;
 
 public import gid.core.basictypes;
+public import gid_apache.arrowflight23.servable;
 public import gid_apache.arrowflight23.servable_iface_proxy;
 public import gid.core.utils;
 public import gid.gobject2.gid_builder;
+public import gid.gobject2.object;
 public import gid_apache.arrowflight23.c.functions;
 public import gid_apache.arrowflight23.c.types;
 public import gid_apache.arrowflight23.types;
@@ -12,9 +14,27 @@ public import gid_apache.arrowflight23.types;
 /** */
 template ServableT()
 {
+  static import gid.core.basictypes;
+  static import gid_apache.arrowflight23.servable;
+  static import gid_apache.arrowflight23.servable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid_apache.arrowflight23.c.functions;
+  static import gid_apache.arrowflight23.c.types;
+  static import gid_apache.arrowflight23.types;
 }
 
 /// Fluent builder implementation template for [gid_apache.arrowflight23.servable.Servable]
 template ServableGidBuilderT()
 {
+  static import gid.core.basictypes;
+  static import gid_apache.arrowflight23.servable;
+  static import gid_apache.arrowflight23.servable_iface_proxy;
+  static import gid.gobject2.object;
+  static import gid.core.utils;
+  static import gid.gobject2.gid_builder;
+  static import gid_apache.arrowflight23.c.functions;
+  static import gid_apache.arrowflight23.c.types;
+  static import gid_apache.arrowflight23.types;
 }

@@ -11,6 +11,7 @@ import gid_apache.arrow24.function_options;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("PivotWiderOptions", "PivotWiderOptionsClass")
 class PivotWiderOptions : gid_apache.arrow24.function_options.FunctionOptions
 {
 
@@ -95,9 +96,16 @@ class PivotWiderOptions : gid_apache.arrow24.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowPivotWiderOptions* _cretval;
-    _cretval = garrow_pivot_wider_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowPivotWiderOptions* _cretval;
+      _cretval = garrow_pivot_wider_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

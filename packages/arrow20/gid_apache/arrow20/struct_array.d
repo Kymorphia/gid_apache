@@ -14,6 +14,7 @@ import gid_apache.arrow20.data_type;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("StructArray", "StructArrayClass")
 class StructArray : gid_apache.arrow20.array.Array
 {
 
@@ -21,6 +22,15 @@ class StructArray : gid_apache.arrow20.array.Array
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -60,11 +70,18 @@ class StructArray : gid_apache.arrow20.array.Array
   /** */
   this(gid_apache.arrow20.data_type.DataType dataType, long length, gid_apache.arrow20.array.Array[] fields, gid_apache.arrow20.buffer.Buffer nullBitmap, long nNulls) nothrow
   {
-    GArrowStructArray* _cretval;
-    auto _fields = gListFromD!(gid_apache.arrow20.array.Array)(fields);
-    scope(exit) containerFree!(GList*, gid_apache.arrow20.array.Array, GidOwnership.None)(_fields);
-    _cretval = garrow_struct_array_new(dataType ? cast(GArrowDataType*)dataType._cPtr(No.Dup) : null, length, _fields, nullBitmap ? cast(GArrowBuffer*)nullBitmap._cPtr(No.Dup) : null, nNulls);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowStructArray* _cretval;
+      auto _fields = gListFromD!(gid_apache.arrow20.array.Array)(fields);
+      scope(exit) containerFree!(GList*, gid_apache.arrow20.array.Array, GidOwnership.None)(_fields);
+      _cretval = garrow_struct_array_new(dataType ? cast(GArrowDataType*)dataType._cPtr(No.Dup) : null, length, _fields, nullBitmap ? cast(GArrowBuffer*)nullBitmap._cPtr(No.Dup) : null, nNulls);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

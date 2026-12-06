@@ -14,6 +14,7 @@ import gid_apache.arrow23.table;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("RecordBatchReader", "RecordBatchReaderClass")
 class RecordBatchReader : gid.gobject2.object.ObjectWrap
 {
 
@@ -21,6 +22,15 @@ class RecordBatchReader : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -60,14 +70,21 @@ class RecordBatchReader : gid.gobject2.object.ObjectWrap
   /** */
   this(gid_apache.arrow23.record_batch.RecordBatch[] recordBatches, gid_apache.arrow23.schema.Schema schema = null)
   {
-    GArrowRecordBatchReader* _cretval;
-    auto _recordBatches = gListFromD!(gid_apache.arrow23.record_batch.RecordBatch)(recordBatches);
-    scope(exit) containerFree!(GList*, gid_apache.arrow23.record_batch.RecordBatch, GidOwnership.None)(_recordBatches);
-    GError *_err;
-    _cretval = garrow_record_batch_reader_new(_recordBatches, schema ? cast(GArrowSchema*)schema._cPtr(No.Dup) : null, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowRecordBatchReader* _cretval;
+      auto _recordBatches = gListFromD!(gid_apache.arrow23.record_batch.RecordBatch)(recordBatches);
+      scope(exit) containerFree!(GList*, gid_apache.arrow23.record_batch.RecordBatch, GidOwnership.None)(_recordBatches);
+      GError *_err;
+      _cretval = garrow_record_batch_reader_new(_recordBatches, schema ? cast(GArrowSchema*)schema._cPtr(No.Dup) : null, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

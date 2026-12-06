@@ -10,6 +10,7 @@ import gid_apache.parquet26.c.types;
 import gid_apache.parquet26.types;
 
 /** */
+@gidGir("ReaderProperties", "ReaderPropertiesClass")
 class ReaderProperties : gid.gobject2.object.ObjectWrap
 {
 
@@ -56,9 +57,16 @@ class ReaderProperties : gid.gobject2.object.ObjectWrap
   /** */
   this() nothrow
   {
-    GParquetReaderProperties* _cretval;
-    _cretval = gparquet_reader_properties_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GParquetReaderProperties* _cretval;
+      _cretval = gparquet_reader_properties_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /**

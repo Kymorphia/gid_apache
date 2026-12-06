@@ -12,6 +12,7 @@ import gid_apache.arrow22.record_batch;
 import gid_apache.arrow22.types;
 
 /** */
+@gidGir("RecordBatchDatum", "RecordBatchDatumClass")
 class RecordBatchDatum : gid_apache.arrow22.datum.Datum
 {
 
@@ -19,6 +20,15 @@ class RecordBatchDatum : gid_apache.arrow22.datum.Datum
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -64,9 +74,16 @@ class RecordBatchDatum : gid_apache.arrow22.datum.Datum
   /** */
   this(gid_apache.arrow22.record_batch.RecordBatch value) nothrow
   {
-    GArrowRecordBatchDatum* _cretval;
-    _cretval = garrow_record_batch_datum_new(value ? cast(GArrowRecordBatch*)value._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowRecordBatchDatum* _cretval;
+      _cretval = garrow_record_batch_datum_new(value ? cast(GArrowRecordBatch*)value._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

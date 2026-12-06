@@ -10,6 +10,7 @@ import gid_apache.arrowflight19.descriptor;
 import gid_apache.arrowflight19.types;
 
 /** */
+@gidGir("PathDescriptor", "PathDescriptorClass")
 class PathDescriptor : gid_apache.arrowflight19.descriptor.Descriptor
 {
 
@@ -17,6 +18,15 @@ class PathDescriptor : gid_apache.arrowflight19.descriptor.Descriptor
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -56,16 +66,23 @@ class PathDescriptor : gid_apache.arrowflight19.descriptor.Descriptor
   /** */
   this(string[] paths) nothrow
   {
-    GAFlightPathDescriptor* _cretval;
-    size_t _nPaths;
-    if (paths)
-      _nPaths = cast(size_t)paths.length;
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GAFlightPathDescriptor* _cretval;
+      size_t _nPaths;
+      if (paths)
+        _nPaths = cast(size_t)paths.length;
 
-    auto _paths_arr = new char*[](paths.length);
-    auto _paths = cast(char**)_paths_arr.ptr;
-    foreach (i, s; paths) _paths[i] = s.toCString!(No.Malloc);
-    _cretval = gaflight_path_descriptor_new(_paths, _nPaths);
-    this(_cretval, Yes.Take);
+      auto _paths_arr = new char*[](paths.length);
+      auto _paths = cast(char**)_paths_arr.ptr;
+      foreach (i, s; paths) _paths[i] = s.toCString!(No.Malloc);
+      _cretval = gaflight_path_descriptor_new(_paths, _nPaths);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

@@ -12,6 +12,7 @@ import gid_apache.arrow24.list_data_type;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("MapDataType", "MapDataTypeClass")
 class MapDataType : gid_apache.arrow24.list_data_type.ListDataType
 {
 
@@ -19,6 +20,15 @@ class MapDataType : gid_apache.arrow24.list_data_type.ListDataType
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -58,9 +68,16 @@ class MapDataType : gid_apache.arrow24.list_data_type.ListDataType
   /** */
   this(gid_apache.arrow24.data_type.DataType keyType, gid_apache.arrow24.data_type.DataType itemType) nothrow
   {
-    GArrowMapDataType* _cretval;
-    _cretval = garrow_map_data_type_new(keyType ? cast(GArrowDataType*)keyType._cPtr(No.Dup) : null, itemType ? cast(GArrowDataType*)itemType._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowMapDataType* _cretval;
+      _cretval = garrow_map_data_type_new(keyType ? cast(GArrowDataType*)keyType._cPtr(No.Dup) : null, itemType ? cast(GArrowDataType*)itemType._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

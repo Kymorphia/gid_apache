@@ -10,6 +10,7 @@ import gid_apache.arrow21.timestamp_parser;
 import gid_apache.arrow21.types;
 
 /** */
+@gidGir("ISO8601TimestampParser", "ISO8601TimestampParserClass")
 class ISO8601TimestampParser : gid_apache.arrow21.timestamp_parser.TimestampParser
 {
 
@@ -56,9 +57,16 @@ class ISO8601TimestampParser : gid_apache.arrow21.timestamp_parser.TimestampPars
   /** */
   this() nothrow
   {
-    GArrowISO8601TimestampParser* _cretval;
-    _cretval = garrow_iso8601_timestamp_parser_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowISO8601TimestampParser* _cretval;
+      _cretval = garrow_iso8601_timestamp_parser_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

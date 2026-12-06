@@ -11,6 +11,7 @@ import gid_apache.arrow26.scalar;
 import gid_apache.arrow26.types;
 
 /** */
+@gidGir("DurationScalar", "DurationScalarClass")
 class DurationScalar : gid_apache.arrow26.scalar.Scalar
 {
 
@@ -18,6 +19,15 @@ class DurationScalar : gid_apache.arrow26.scalar.Scalar
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -57,9 +67,16 @@ class DurationScalar : gid_apache.arrow26.scalar.Scalar
   /** */
   this(gid_apache.arrow26.duration_data_type.DurationDataType dataType, long value) nothrow
   {
-    GArrowDurationScalar* _cretval;
-    _cretval = garrow_duration_scalar_new(dataType ? cast(GArrowDurationDataType*)dataType._cPtr(No.Dup) : null, value);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowDurationScalar* _cretval;
+      _cretval = garrow_duration_scalar_new(dataType ? cast(GArrowDurationDataType*)dataType._cPtr(No.Dup) : null, value);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

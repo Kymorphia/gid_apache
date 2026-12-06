@@ -11,6 +11,7 @@ import gid_apache.arrow20.c.types;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("UInt64ArrayBuilder", "UInt64ArrayBuilderClass")
 class UInt64ArrayBuilder : gid_apache.arrow20.array_builder.ArrayBuilder
 {
 
@@ -57,9 +58,16 @@ class UInt64ArrayBuilder : gid_apache.arrow20.array_builder.ArrayBuilder
   /** */
   this() nothrow
   {
-    GArrowUInt64ArrayBuilder* _cretval;
-    _cretval = garrow_uint64_array_builder_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowUInt64ArrayBuilder* _cretval;
+      _cretval = garrow_uint64_array_builder_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

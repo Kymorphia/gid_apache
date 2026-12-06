@@ -10,6 +10,7 @@ import gid_apache.arrow25.temporal_data_type;
 import gid_apache.arrow25.types;
 
 /** */
+@gidGir("Date32DataType", "Date32DataTypeClass")
 class Date32DataType : gid_apache.arrow25.temporal_data_type.TemporalDataType
 {
 
@@ -56,9 +57,16 @@ class Date32DataType : gid_apache.arrow25.temporal_data_type.TemporalDataType
   /** */
   this() nothrow
   {
-    GArrowDate32DataType* _cretval;
-    _cretval = garrow_date32_data_type_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowDate32DataType* _cretval;
+      _cretval = garrow_date32_data_type_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

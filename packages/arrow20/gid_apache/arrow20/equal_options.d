@@ -10,6 +10,7 @@ import gid_apache.arrow20.c.types;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("EqualOptions", "EqualOptionsClass")
 class EqualOptions : gid.gobject2.object.ObjectWrap
 {
 
@@ -115,9 +116,16 @@ class EqualOptions : gid.gobject2.object.ObjectWrap
   /** */
   this() nothrow
   {
-    GArrowEqualOptions* _cretval;
-    _cretval = garrow_equal_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowEqualOptions* _cretval;
+      _cretval = garrow_equal_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

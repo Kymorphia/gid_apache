@@ -16,6 +16,7 @@ import gid_apache.arrowdataset23.file_writer;
 import gid_apache.arrowdataset23.types;
 
 /** */
+@gidGir("FileFormat", "FileFormatClass")
 class FileFormat : gid.gobject2.object.ObjectWrap
 {
 
@@ -23,6 +24,15 @@ class FileFormat : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

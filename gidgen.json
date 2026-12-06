@@ -6,7 +6,7 @@
       "name": "gid",
       "defs": "../gid/defs",
       "gir": "../gid/gir",
-      "version": "~>0.9.17"
+      "version": "~>0.9.18"
     }
   ]
 }

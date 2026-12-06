@@ -10,6 +10,7 @@ import gid_apache.arrowdataset22.file_format;
 import gid_apache.arrowdataset22.types;
 
 /** */
+@gidGir("ParquetFileFormat", "ParquetFileFormatClass")
 class ParquetFileFormat : gid_apache.arrowdataset22.file_format.FileFormat
 {
 
@@ -56,9 +57,16 @@ class ParquetFileFormat : gid_apache.arrowdataset22.file_format.FileFormat
   /** */
   this() nothrow
   {
-    GADatasetParquetFileFormat* _cretval;
-    _cretval = gadataset_parquet_file_format_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GADatasetParquetFileFormat* _cretval;
+      _cretval = gadataset_parquet_file_format_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

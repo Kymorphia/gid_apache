@@ -10,6 +10,7 @@ import gid_apache.arrow24.temporal_data_type;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("Date64DataType", "Date64DataTypeClass")
 class Date64DataType : gid_apache.arrow24.temporal_data_type.TemporalDataType
 {
 
@@ -56,9 +57,16 @@ class Date64DataType : gid_apache.arrow24.temporal_data_type.TemporalDataType
   /** */
   this() nothrow
   {
-    GArrowDate64DataType* _cretval;
-    _cretval = garrow_date64_data_type_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowDate64DataType* _cretval;
+      _cretval = garrow_date64_data_type_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

@@ -11,6 +11,7 @@ import gid_apache.parquet20.c.types;
 import gid_apache.parquet20.types;
 
 /** */
+@gidGir("WriterProperties", "WriterPropertiesClass")
 class WriterProperties : gid.gobject2.object.ObjectWrap
 {
 
@@ -57,9 +58,16 @@ class WriterProperties : gid.gobject2.object.ObjectWrap
   /** */
   this() nothrow
   {
-    GParquetWriterProperties* _cretval;
-    _cretval = gparquet_writer_properties_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GParquetWriterProperties* _cretval;
+      _cretval = gparquet_writer_properties_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

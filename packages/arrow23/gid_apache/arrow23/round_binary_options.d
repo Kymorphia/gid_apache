@@ -11,6 +11,7 @@ import gid_apache.arrow23.function_options;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("RoundBinaryOptions", "RoundBinaryOptionsClass")
 class RoundBinaryOptions : gid_apache.arrow23.function_options.FunctionOptions
 {
 
@@ -76,9 +77,16 @@ class RoundBinaryOptions : gid_apache.arrow23.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowRoundBinaryOptions* _cretval;
-    _cretval = garrow_round_binary_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowRoundBinaryOptions* _cretval;
+      _cretval = garrow_round_binary_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

@@ -17,6 +17,7 @@ import gid_apache.arrowdataset21.partitioning;
 import gid_apache.arrowdataset21.types;
 
 /** */
+@gidGir("FileSystemDatasetFactory", "FileSystemDatasetFactoryClass")
 class FileSystemDatasetFactory : gid_apache.arrowdataset21.dataset_factory.DatasetFactory
 {
 
@@ -24,6 +25,15 @@ class FileSystemDatasetFactory : gid_apache.arrowdataset21.dataset_factory.Datas
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -119,9 +129,16 @@ class FileSystemDatasetFactory : gid_apache.arrowdataset21.dataset_factory.Datas
   /** */
   this(gid_apache.arrowdataset21.file_format.FileFormat fileFormat) nothrow
   {
-    GADatasetFileSystemDatasetFactory* _cretval;
-    _cretval = gadataset_file_system_dataset_factory_new(fileFormat ? cast(GADatasetFileFormat*)fileFormat._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GADatasetFileSystemDatasetFactory* _cretval;
+      _cretval = gadataset_file_system_dataset_factory_new(fileFormat ? cast(GADatasetFileFormat*)fileFormat._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

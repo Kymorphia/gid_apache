@@ -12,6 +12,7 @@ import gid_apache.arrow19.day_millisecond;
 import gid_apache.arrow19.types;
 
 /** */
+@gidGir("DayTimeIntervalArrayBuilder", "DayTimeIntervalArrayBuilderClass")
 class DayTimeIntervalArrayBuilder : gid_apache.arrow19.array_builder.ArrayBuilder
 {
 
@@ -58,9 +59,16 @@ class DayTimeIntervalArrayBuilder : gid_apache.arrow19.array_builder.ArrayBuilde
   /** */
   this() nothrow
   {
-    GArrowDayTimeIntervalArrayBuilder* _cretval;
-    _cretval = garrow_day_time_interval_array_builder_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowDayTimeIntervalArrayBuilder* _cretval;
+      _cretval = garrow_day_time_interval_array_builder_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

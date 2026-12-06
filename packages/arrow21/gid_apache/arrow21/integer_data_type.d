@@ -10,6 +10,7 @@ import gid_apache.arrow21.numeric_data_type;
 import gid_apache.arrow21.types;
 
 /** */
+@gidGir("IntegerDataType", "IntegerDataTypeClass")
 class IntegerDataType : gid_apache.arrow21.numeric_data_type.NumericDataType
 {
 
@@ -17,6 +18,15 @@ class IntegerDataType : gid_apache.arrow21.numeric_data_type.NumericDataType
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

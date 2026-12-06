@@ -11,6 +11,7 @@ import gid_apache.arrow26.function_options;
 import gid_apache.arrow26.types;
 
 /** */
+@gidGir("MatchSubstringOptions", "MatchSubstringOptionsClass")
 class MatchSubstringOptions : gid_apache.arrow26.function_options.FunctionOptions
 {
 
@@ -97,9 +98,16 @@ class MatchSubstringOptions : gid_apache.arrow26.function_options.FunctionOption
   /** */
   this() nothrow
   {
-    GArrowMatchSubstringOptions* _cretval;
-    _cretval = garrow_match_substring_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowMatchSubstringOptions* _cretval;
+      _cretval = garrow_match_substring_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

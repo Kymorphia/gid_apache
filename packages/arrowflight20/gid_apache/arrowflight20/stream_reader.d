@@ -10,6 +10,7 @@ import gid_apache.arrowflight20.record_batch_reader;
 import gid_apache.arrowflight20.types;
 
 /** */
+@gidGir("StreamReader", "StreamReaderClass")
 class StreamReader : gid_apache.arrowflight20.record_batch_reader.RecordBatchReader
 {
 
@@ -17,6 +18,15 @@ class StreamReader : gid_apache.arrowflight20.record_batch_reader.RecordBatchRea
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

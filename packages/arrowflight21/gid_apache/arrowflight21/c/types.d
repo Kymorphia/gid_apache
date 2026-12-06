@@ -4,6 +4,15 @@ module gid_apache.arrowflight21.c.types;
 public import gid.core.basictypes;
 public import gid_apache.arrow21.c.types;
 
+/// GIR namespace of the binding (used to export D-defined GObject types to GIR)
+enum string _gidGirNamespace = "ArrowFlight";
+
+/// GIR namespace version of the binding
+enum string _gidGirVersion = "21.0";
+
+/// C headers of the binding library (included by the C headers of D libraries using its types)
+enum string[] _gidGirCIncludes = ["arrow-flight-glib/arrow-flight-glib.h"];
+
 /** */
 struct GAFlightCallOptions
 {
@@ -260,6 +269,7 @@ struct GAFlightRecordBatchWriterClass
 struct GAFlightServable;
 
 /** */
+@gidGir("ServableInterface")
 struct GAFlightServableInterface;
 
 /** */

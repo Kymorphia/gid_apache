@@ -11,6 +11,7 @@ import gid_apache.arrow20.function_options;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("UTF8NormalizeOptions", "UTF8NormalizeOptionsClass")
 class UTF8NormalizeOptions : gid_apache.arrow20.function_options.FunctionOptions
 {
 
@@ -76,9 +77,16 @@ class UTF8NormalizeOptions : gid_apache.arrow20.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowUTF8NormalizeOptions* _cretval;
-    _cretval = garrow_utf8_normalize_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowUTF8NormalizeOptions* _cretval;
+      _cretval = garrow_utf8_normalize_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

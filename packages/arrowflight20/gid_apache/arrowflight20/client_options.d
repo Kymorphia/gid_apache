@@ -10,6 +10,7 @@ import gid_apache.arrowflight20.c.types;
 import gid_apache.arrowflight20.types;
 
 /** */
+@gidGir("ClientOptions", "ClientOptionsClass")
 class ClientOptions : gid.gobject2.object.ObjectWrap
 {
 
@@ -182,9 +183,16 @@ class ClientOptions : gid.gobject2.object.ObjectWrap
   /** */
   this() nothrow
   {
-    GAFlightClientOptions* _cretval;
-    _cretval = gaflight_client_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GAFlightClientOptions* _cretval;
+      _cretval = gaflight_client_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

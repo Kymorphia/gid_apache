@@ -11,6 +11,7 @@ import gid_apache.arrow19.function_options;
 import gid_apache.arrow19.types;
 
 /** */
+@gidGir("CountOptions", "CountOptionsClass")
 class CountOptions : gid_apache.arrow19.function_options.FunctionOptions
 {
 
@@ -69,9 +70,16 @@ class CountOptions : gid_apache.arrow19.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowCountOptions* _cretval;
-    _cretval = garrow_count_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowCountOptions* _cretval;
+      _cretval = garrow_count_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

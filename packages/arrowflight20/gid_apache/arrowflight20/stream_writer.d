@@ -11,6 +11,7 @@ import gid_apache.arrowflight20.record_batch_writer;
 import gid_apache.arrowflight20.types;
 
 /** */
+@gidGir("StreamWriter", "StreamWriterClass")
 class StreamWriter : gid_apache.arrowflight20.record_batch_writer.RecordBatchWriter
 {
 
@@ -18,6 +19,15 @@ class StreamWriter : gid_apache.arrowflight20.record_batch_writer.RecordBatchWri
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

@@ -11,6 +11,7 @@ import gid_apache.arrow25.time64_data_type;
 import gid_apache.arrow25.types;
 
 /** */
+@gidGir("Time64Scalar", "Time64ScalarClass")
 class Time64Scalar : gid_apache.arrow25.scalar.Scalar
 {
 
@@ -18,6 +19,15 @@ class Time64Scalar : gid_apache.arrow25.scalar.Scalar
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -57,9 +67,16 @@ class Time64Scalar : gid_apache.arrow25.scalar.Scalar
   /** */
   this(gid_apache.arrow25.time64_data_type.Time64DataType dataType, long value) nothrow
   {
-    GArrowTime64Scalar* _cretval;
-    _cretval = garrow_time64_scalar_new(dataType ? cast(GArrowTime64DataType*)dataType._cPtr(No.Dup) : null, value);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowTime64Scalar* _cretval;
+      _cretval = garrow_time64_scalar_new(dataType ? cast(GArrowTime64DataType*)dataType._cPtr(No.Dup) : null, value);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

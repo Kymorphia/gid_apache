@@ -11,6 +11,7 @@ import gid_apache.arrow22.c.types;
 import gid_apache.arrow22.types;
 
 /** */
+@gidGir("Int16ArrayBuilder", "Int16ArrayBuilderClass")
 class Int16ArrayBuilder : gid_apache.arrow22.array_builder.ArrayBuilder
 {
 
@@ -57,9 +58,16 @@ class Int16ArrayBuilder : gid_apache.arrow22.array_builder.ArrayBuilder
   /** */
   this() nothrow
   {
-    GArrowInt16ArrayBuilder* _cretval;
-    _cretval = garrow_int16_array_builder_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowInt16ArrayBuilder* _cretval;
+      _cretval = garrow_int16_array_builder_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

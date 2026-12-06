@@ -20,6 +20,7 @@ import gid_apache.arrow23.tensor;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("InputStream", "InputStreamClass")
 class InputStream : gid.gio2.input_stream.InputStream, gid_apache.arrow23.file.File, gid_apache.arrow23.readable.Readable
 {
 
@@ -27,6 +28,15 @@ class InputStream : gid.gio2.input_stream.InputStream, gid_apache.arrow23.file.F
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

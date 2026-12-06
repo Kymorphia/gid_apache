@@ -10,6 +10,7 @@ import gid_apache.arrow22.file_system;
 import gid_apache.arrow22.types;
 
 /** */
+@gidGir("MockFileSystem", "MockFileSystemClass")
 class MockFileSystem : gid_apache.arrow22.file_system.FileSystem
 {
 
@@ -17,6 +18,15 @@ class MockFileSystem : gid_apache.arrow22.file_system.FileSystem
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

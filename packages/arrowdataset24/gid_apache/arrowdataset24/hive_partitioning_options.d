@@ -11,6 +11,7 @@ import gid_apache.arrowdataset24.key_value_partitioning_options;
 import gid_apache.arrowdataset24.types;
 
 /** */
+@gidGir("HivePartitioningOptions", "HivePartitioningOptionsClass")
 class HivePartitioningOptions : gid_apache.arrowdataset24.key_value_partitioning_options.KeyValuePartitioningOptions
 {
 
@@ -78,9 +79,16 @@ class HivePartitioningOptions : gid_apache.arrowdataset24.key_value_partitioning
   /** */
   this() nothrow
   {
-    GADatasetHivePartitioningOptions* _cretval;
-    _cretval = gadataset_hive_partitioning_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GADatasetHivePartitioningOptions* _cretval;
+      _cretval = gadataset_hive_partitioning_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

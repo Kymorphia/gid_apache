@@ -11,6 +11,7 @@ import gid_apache.arrow23.c.types;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("SortKey", "SortKeyClass")
 class SortKey : gid.gobject2.object.ObjectWrap
 {
 
@@ -18,6 +19,15 @@ class SortKey : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -79,13 +89,20 @@ class SortKey : gid.gobject2.object.ObjectWrap
   /** */
   this(string target, gid_apache.arrow23.types.SortOrder order)
   {
-    GArrowSortKey* _cretval;
-    const(char)* _target = target.toCString!(No.Malloc, No.Nullable);
-    GError *_err;
-    _cretval = garrow_sort_key_new(_target, order, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowSortKey* _cretval;
+      const(char)* _target = target.toCString!(No.Malloc, No.Nullable);
+      GError *_err;
+      _cretval = garrow_sort_key_new(_target, order, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

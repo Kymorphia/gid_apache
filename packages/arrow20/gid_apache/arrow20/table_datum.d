@@ -12,6 +12,7 @@ import gid_apache.arrow20.table;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("TableDatum", "TableDatumClass")
 class TableDatum : gid_apache.arrow20.datum.Datum
 {
 
@@ -19,6 +20,15 @@ class TableDatum : gid_apache.arrow20.datum.Datum
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -64,9 +74,16 @@ class TableDatum : gid_apache.arrow20.datum.Datum
   /** */
   this(gid_apache.arrow20.table.Table value) nothrow
   {
-    GArrowTableDatum* _cretval;
-    _cretval = garrow_table_datum_new(value ? cast(GArrowTable*)value._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowTableDatum* _cretval;
+      _cretval = garrow_table_datum_new(value ? cast(GArrowTable*)value._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

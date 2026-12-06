@@ -11,6 +11,7 @@ import gid_apache.arrow24.executor;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("ThreadPool", "ThreadPoolClass")
 class ThreadPool : gid_apache.arrow24.executor.Executor
 {
 
@@ -18,6 +19,15 @@ class ThreadPool : gid_apache.arrow24.executor.Executor
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -57,12 +67,19 @@ class ThreadPool : gid_apache.arrow24.executor.Executor
   /** */
   this(uint nThreads)
   {
-    GArrowThreadPool* _cretval;
-    GError *_err;
-    _cretval = garrow_thread_pool_new(nThreads, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowThreadPool* _cretval;
+      GError *_err;
+      _cretval = garrow_thread_pool_new(nThreads, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

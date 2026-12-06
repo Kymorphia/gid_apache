@@ -13,6 +13,7 @@ import gid_apache.arrowdataset21.partitioning;
 import gid_apache.arrowdataset21.types;
 
 /** */
+@gidGir("FileSystemDatasetWriteOptions", "FileSystemDatasetWriteOptionsClass")
 class FileSystemDatasetWriteOptions : gid.gobject2.object.ObjectWrap
 {
 
@@ -154,9 +155,16 @@ class FileSystemDatasetWriteOptions : gid.gobject2.object.ObjectWrap
   /** */
   this() nothrow
   {
-    GADatasetFileSystemDatasetWriteOptions* _cretval;
-    _cretval = gadataset_file_system_dataset_write_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GADatasetFileSystemDatasetWriteOptions* _cretval;
+      _cretval = gadataset_file_system_dataset_write_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

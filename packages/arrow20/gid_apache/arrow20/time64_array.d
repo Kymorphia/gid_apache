@@ -12,6 +12,7 @@ import gid_apache.arrow20.time64_data_type;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("Time64Array", "Time64ArrayClass")
 class Time64Array : gid_apache.arrow20.numeric_array.NumericArray
 {
 
@@ -19,6 +20,15 @@ class Time64Array : gid_apache.arrow20.numeric_array.NumericArray
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -58,9 +68,16 @@ class Time64Array : gid_apache.arrow20.numeric_array.NumericArray
   /** */
   this(gid_apache.arrow20.time64_data_type.Time64DataType dataType, long length, gid_apache.arrow20.buffer.Buffer data, gid_apache.arrow20.buffer.Buffer nullBitmap, long nNulls) nothrow
   {
-    GArrowTime64Array* _cretval;
-    _cretval = garrow_time64_array_new(dataType ? cast(GArrowTime64DataType*)dataType._cPtr(No.Dup) : null, length, data ? cast(GArrowBuffer*)data._cPtr(No.Dup) : null, nullBitmap ? cast(GArrowBuffer*)nullBitmap._cPtr(No.Dup) : null, nNulls);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowTime64Array* _cretval;
+      _cretval = garrow_time64_array_new(dataType ? cast(GArrowTime64DataType*)dataType._cPtr(No.Dup) : null, length, data ? cast(GArrowBuffer*)data._cPtr(No.Dup) : null, nullBitmap ? cast(GArrowBuffer*)nullBitmap._cPtr(No.Dup) : null, nNulls);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

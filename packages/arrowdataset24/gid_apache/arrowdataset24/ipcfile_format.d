@@ -10,6 +10,7 @@ import gid_apache.arrowdataset24.file_format;
 import gid_apache.arrowdataset24.types;
 
 /** */
+@gidGir("IPCFileFormat", "IPCFileFormatClass")
 class IPCFileFormat : gid_apache.arrowdataset24.file_format.FileFormat
 {
 
@@ -56,9 +57,16 @@ class IPCFileFormat : gid_apache.arrowdataset24.file_format.FileFormat
   /** */
   this() nothrow
   {
-    GADatasetIPCFileFormat* _cretval;
-    _cretval = gadataset_ipc_file_format_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GADatasetIPCFileFormat* _cretval;
+      _cretval = gadataset_ipc_file_format_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

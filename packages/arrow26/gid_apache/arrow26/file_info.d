@@ -10,6 +10,7 @@ import gid_apache.arrow26.c.types;
 import gid_apache.arrow26.types;
 
 /** */
+@gidGir("FileInfo", "FileInfoClass")
 class FileInfo : gid.gobject2.object.ObjectWrap
 {
 
@@ -161,9 +162,16 @@ class FileInfo : gid.gobject2.object.ObjectWrap
   /** */
   this() nothrow
   {
-    GArrowFileInfo* _cretval;
-    _cretval = garrow_file_info_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowFileInfo* _cretval;
+      _cretval = garrow_file_info_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

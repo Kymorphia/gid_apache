@@ -16,6 +16,7 @@ import gid_apache.arrow23.seekable_input_stream;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("BufferInputStream", "BufferInputStreamClass")
 class BufferInputStream : gid_apache.arrow23.seekable_input_stream.SeekableInputStream
 {
 
@@ -23,6 +24,15 @@ class BufferInputStream : gid_apache.arrow23.seekable_input_stream.SeekableInput
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -68,9 +78,16 @@ class BufferInputStream : gid_apache.arrow23.seekable_input_stream.SeekableInput
   /** */
   this(gid_apache.arrow23.buffer.Buffer buffer) nothrow
   {
-    GArrowBufferInputStream* _cretval;
-    _cretval = garrow_buffer_input_stream_new(buffer ? cast(GArrowBuffer*)buffer._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowBufferInputStream* _cretval;
+      _cretval = garrow_buffer_input_stream_new(buffer ? cast(GArrowBuffer*)buffer._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

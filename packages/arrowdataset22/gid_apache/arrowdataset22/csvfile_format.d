@@ -10,6 +10,7 @@ import gid_apache.arrowdataset22.file_format;
 import gid_apache.arrowdataset22.types;
 
 /** */
+@gidGir("CSVFileFormat", "CSVFileFormatClass")
 class CSVFileFormat : gid_apache.arrowdataset22.file_format.FileFormat
 {
 
@@ -56,9 +57,16 @@ class CSVFileFormat : gid_apache.arrowdataset22.file_format.FileFormat
   /** */
   this() nothrow
   {
-    GADatasetCSVFileFormat* _cretval;
-    _cretval = gadataset_csv_file_format_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GADatasetCSVFileFormat* _cretval;
+      _cretval = gadataset_csv_file_format_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

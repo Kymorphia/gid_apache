@@ -11,6 +11,7 @@ import gid_apache.arrow23.function_options;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("ZeroFillOptions", "ZeroFillOptionsClass")
 class ZeroFillOptions : gid_apache.arrow23.function_options.FunctionOptions
 {
 
@@ -95,9 +96,16 @@ class ZeroFillOptions : gid_apache.arrow23.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowZeroFillOptions* _cretval;
-    _cretval = garrow_zero_fill_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowZeroFillOptions* _cretval;
+      _cretval = garrow_zero_fill_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

@@ -11,6 +11,7 @@ import gid_apache.arrow26.function_options;
 import gid_apache.arrow26.types;
 
 /** */
+@gidGir("ListSliceOptions", "ListSliceOptionsClass")
 class ListSliceOptions : gid_apache.arrow26.function_options.FunctionOptions
 {
 
@@ -143,9 +144,16 @@ class ListSliceOptions : gid_apache.arrow26.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowListSliceOptions* _cretval;
-    _cretval = garrow_list_slice_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowListSliceOptions* _cretval;
+      _cretval = garrow_list_slice_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

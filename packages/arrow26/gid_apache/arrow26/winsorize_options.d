@@ -11,6 +11,7 @@ import gid_apache.arrow26.function_options;
 import gid_apache.arrow26.types;
 
 /** */
+@gidGir("WinsorizeOptions", "WinsorizeOptionsClass")
 class WinsorizeOptions : gid_apache.arrow26.function_options.FunctionOptions
 {
 
@@ -103,9 +104,16 @@ class WinsorizeOptions : gid_apache.arrow26.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowWinsorizeOptions* _cretval;
-    _cretval = garrow_winsorize_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowWinsorizeOptions* _cretval;
+      _cretval = garrow_winsorize_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

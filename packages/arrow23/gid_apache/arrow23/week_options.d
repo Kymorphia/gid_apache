@@ -11,6 +11,7 @@ import gid_apache.arrow23.function_options;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("WeekOptions", "WeekOptionsClass")
 class WeekOptions : gid_apache.arrow23.function_options.FunctionOptions
 {
 
@@ -120,9 +121,16 @@ class WeekOptions : gid_apache.arrow23.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowWeekOptions* _cretval;
-    _cretval = garrow_week_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowWeekOptions* _cretval;
+      _cretval = garrow_week_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

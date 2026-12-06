@@ -11,6 +11,7 @@ import gid_apache.arrow23.local_file_system_options;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("LocalFileSystem", "LocalFileSystemClass")
 class LocalFileSystem : gid_apache.arrow23.file_system.FileSystem
 {
 
@@ -57,9 +58,16 @@ class LocalFileSystem : gid_apache.arrow23.file_system.FileSystem
   /** */
   this(gid_apache.arrow23.local_file_system_options.LocalFileSystemOptions options = null) nothrow
   {
-    GArrowLocalFileSystem* _cretval;
-    _cretval = garrow_local_file_system_new(options ? cast(GArrowLocalFileSystemOptions*)options._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, options !is null), Yes.Take);
+    }
+    else
+    {
+      GArrowLocalFileSystem* _cretval;
+      _cretval = garrow_local_file_system_new(options ? cast(GArrowLocalFileSystemOptions*)options._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

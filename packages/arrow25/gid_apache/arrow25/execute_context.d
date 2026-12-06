@@ -11,6 +11,7 @@ import gid_apache.arrow25.executor;
 import gid_apache.arrow25.types;
 
 /** */
+@gidGir("ExecuteContext", "ExecuteContextClass")
 class ExecuteContext : gid.gobject2.object.ObjectWrap
 {
 
@@ -66,9 +67,16 @@ class ExecuteContext : gid.gobject2.object.ObjectWrap
   /** */
   this(gid_apache.arrow25.executor.Executor executor = null) nothrow
   {
-    GArrowExecuteContext* _cretval;
-    _cretval = garrow_execute_context_new(executor ? cast(GArrowExecutor*)executor._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, executor !is null), Yes.Take);
+    }
+    else
+    {
+      GArrowExecuteContext* _cretval;
+      _cretval = garrow_execute_context_new(executor ? cast(GArrowExecutor*)executor._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

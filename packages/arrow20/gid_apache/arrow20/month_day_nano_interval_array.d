@@ -13,6 +13,7 @@ import gid_apache.arrow20.primitive_array;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("MonthDayNanoIntervalArray", "MonthDayNanoIntervalArrayClass")
 class MonthDayNanoIntervalArray : gid_apache.arrow20.primitive_array.PrimitiveArray
 {
 
@@ -20,6 +21,15 @@ class MonthDayNanoIntervalArray : gid_apache.arrow20.primitive_array.PrimitiveAr
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -59,9 +69,16 @@ class MonthDayNanoIntervalArray : gid_apache.arrow20.primitive_array.PrimitiveAr
   /** */
   this(long length, gid_apache.arrow20.buffer.Buffer data, gid_apache.arrow20.buffer.Buffer nullBitmap, long nNulls) nothrow
   {
-    GArrowMonthDayNanoIntervalArray* _cretval;
-    _cretval = garrow_month_day_nano_interval_array_new(length, data ? cast(GArrowBuffer*)data._cPtr(No.Dup) : null, nullBitmap ? cast(GArrowBuffer*)nullBitmap._cPtr(No.Dup) : null, nNulls);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowMonthDayNanoIntervalArray* _cretval;
+      _cretval = garrow_month_day_nano_interval_array_new(length, data ? cast(GArrowBuffer*)data._cPtr(No.Dup) : null, nullBitmap ? cast(GArrowBuffer*)nullBitmap._cPtr(No.Dup) : null, nNulls);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

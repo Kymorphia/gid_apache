@@ -12,6 +12,7 @@ import gid_apache.arrow24.execute_node_options;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("AggregateNodeOptions", "AggregateNodeOptionsClass")
 class AggregateNodeOptions : gid_apache.arrow24.execute_node_options.ExecuteNodeOptions
 {
 
@@ -19,6 +20,15 @@ class AggregateNodeOptions : gid_apache.arrow24.execute_node_options.ExecuteNode
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -58,21 +68,28 @@ class AggregateNodeOptions : gid_apache.arrow24.execute_node_options.ExecuteNode
   /** */
   this(gid_apache.arrow24.aggregation.Aggregation[] aggregations, string[] keys = null)
   {
-    GArrowAggregateNodeOptions* _cretval;
-    auto _aggregations = gListFromD!(gid_apache.arrow24.aggregation.Aggregation)(aggregations);
-    scope(exit) containerFree!(GList*, gid_apache.arrow24.aggregation.Aggregation, GidOwnership.None)(_aggregations);
-    size_t _nKeys;
-    if (keys)
-      _nKeys = cast(size_t)keys.length;
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowAggregateNodeOptions* _cretval;
+      auto _aggregations = gListFromD!(gid_apache.arrow24.aggregation.Aggregation)(aggregations);
+      scope(exit) containerFree!(GList*, gid_apache.arrow24.aggregation.Aggregation, GidOwnership.None)(_aggregations);
+      size_t _nKeys;
+      if (keys)
+        _nKeys = cast(size_t)keys.length;
 
-    auto _keys_arr = new char*[](keys.length);
-    auto _keys = cast(char**)_keys_arr.ptr;
-    foreach (i, s; keys) _keys[i] = s.toCString!(No.Malloc);
-    GError *_err;
-    _cretval = garrow_aggregate_node_options_new(_aggregations, _keys, _nKeys, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+      auto _keys_arr = new char*[](keys.length);
+      auto _keys = cast(char**)_keys_arr.ptr;
+      foreach (i, s; keys) _keys[i] = s.toCString!(No.Malloc);
+      GError *_err;
+      _cretval = garrow_aggregate_node_options_new(_aggregations, _keys, _nKeys, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

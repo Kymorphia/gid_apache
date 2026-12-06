@@ -11,6 +11,7 @@ import gid_apache.arrow26.function_options;
 import gid_apache.arrow26.types;
 
 /** */
+@gidGir("Aggregation", "AggregationClass")
 class Aggregation : gid.gobject2.object.ObjectWrap
 {
 
@@ -18,6 +19,15 @@ class Aggregation : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -93,12 +103,19 @@ class Aggregation : gid.gobject2.object.ObjectWrap
   /** */
   this(string function_, gid_apache.arrow26.function_options.FunctionOptions options, string input, string output) nothrow
   {
-    GArrowAggregation* _cretval;
-    const(char)* _function_ = function_.toCString!(No.Malloc, No.Nullable);
-    const(char)* _input = input.toCString!(No.Malloc, No.Nullable);
-    const(char)* _output = output.toCString!(No.Malloc, No.Nullable);
-    _cretval = garrow_aggregation_new(_function_, options ? cast(GArrowFunctionOptions*)options._cPtr(No.Dup) : null, _input, _output);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowAggregation* _cretval;
+      const(char)* _function_ = function_.toCString!(No.Malloc, No.Nullable);
+      const(char)* _input = input.toCString!(No.Malloc, No.Nullable);
+      const(char)* _output = output.toCString!(No.Malloc, No.Nullable);
+      _cretval = garrow_aggregation_new(_function_, options ? cast(GArrowFunctionOptions*)options._cPtr(No.Dup) : null, _input, _output);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

@@ -11,6 +11,7 @@ import gid_apache.arrow24.c.types;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("UnionArrayBuilder", "UnionArrayBuilderClass")
 class UnionArrayBuilder : gid_apache.arrow24.array_builder.ArrayBuilder
 {
 
@@ -18,6 +19,15 @@ class UnionArrayBuilder : gid_apache.arrow24.array_builder.ArrayBuilder
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

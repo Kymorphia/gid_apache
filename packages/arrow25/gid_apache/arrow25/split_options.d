@@ -11,6 +11,7 @@ import gid_apache.arrow25.function_options;
 import gid_apache.arrow25.types;
 
 /** */
+@gidGir("SplitOptions", "SplitOptionsClass")
 class SplitOptions : gid_apache.arrow25.function_options.FunctionOptions
 {
 
@@ -95,9 +96,16 @@ class SplitOptions : gid_apache.arrow25.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowSplitOptions* _cretval;
-    _cretval = garrow_split_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowSplitOptions* _cretval;
+      _cretval = garrow_split_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

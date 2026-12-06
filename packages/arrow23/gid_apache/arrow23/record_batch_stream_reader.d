@@ -12,6 +12,7 @@ import gid_apache.arrow23.record_batch_reader;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("RecordBatchStreamReader", "RecordBatchStreamReaderClass")
 class RecordBatchStreamReader : gid_apache.arrow23.record_batch_reader.RecordBatchReader
 {
 
@@ -19,6 +20,15 @@ class RecordBatchStreamReader : gid_apache.arrow23.record_batch_reader.RecordBat
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -58,12 +68,19 @@ class RecordBatchStreamReader : gid_apache.arrow23.record_batch_reader.RecordBat
   /** */
   this(gid_apache.arrow23.input_stream.InputStream stream)
   {
-    GArrowRecordBatchStreamReader* _cretval;
-    GError *_err;
-    _cretval = garrow_record_batch_stream_reader_new(stream ? cast(GArrowInputStream*)stream._cPtr(No.Dup) : null, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowRecordBatchStreamReader* _cretval;
+      GError *_err;
+      _cretval = garrow_record_batch_stream_reader_new(stream ? cast(GArrowInputStream*)stream._cPtr(No.Dup) : null, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

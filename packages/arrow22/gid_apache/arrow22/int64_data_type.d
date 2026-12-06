@@ -10,6 +10,7 @@ import gid_apache.arrow22.integer_data_type;
 import gid_apache.arrow22.types;
 
 /** */
+@gidGir("Int64DataType", "Int64DataTypeClass")
 class Int64DataType : gid_apache.arrow22.integer_data_type.IntegerDataType
 {
 
@@ -56,9 +57,16 @@ class Int64DataType : gid_apache.arrow22.integer_data_type.IntegerDataType
   /** */
   this() nothrow
   {
-    GArrowInt64DataType* _cretval;
-    _cretval = garrow_int64_data_type_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowInt64DataType* _cretval;
+      _cretval = garrow_int64_data_type_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

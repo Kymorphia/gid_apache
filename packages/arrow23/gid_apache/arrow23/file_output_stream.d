@@ -15,6 +15,7 @@ import gid_apache.arrow23.writable;
 import gid_apache.arrow23.writable_mixin;
 
 /** */
+@gidGir("FileOutputStream", "FileOutputStreamClass")
 class FileOutputStream : gid_apache.arrow23.output_stream.OutputStream
 {
 
@@ -22,6 +23,15 @@ class FileOutputStream : gid_apache.arrow23.output_stream.OutputStream
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -61,13 +71,20 @@ class FileOutputStream : gid_apache.arrow23.output_stream.OutputStream
   /** */
   this(string path, bool append)
   {
-    GArrowFileOutputStream* _cretval;
-    const(char)* _path = path.toCString!(No.Malloc, No.Nullable);
-    GError *_err;
-    _cretval = garrow_file_output_stream_new(_path, append, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowFileOutputStream* _cretval;
+      const(char)* _path = path.toCString!(No.Malloc, No.Nullable);
+      GError *_err;
+      _cretval = garrow_file_output_stream_new(_path, append, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

@@ -10,6 +10,7 @@ import gid_apache.arrowflight23.c.types;
 import gid_apache.arrowflight23.types;
 
 /** */
+@gidGir("ServerCallContext", "ServerCallContextClass")
 class ServerCallContext : gid.gobject2.object.ObjectWrap
 {
 
@@ -17,6 +18,15 @@ class ServerCallContext : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -63,6 +73,7 @@ class ServerCallContext : gid.gobject2.object.ObjectWrap
   {
     extern(C) void _funcCallback(const(char)* name, const(char)* value, void* userData) nothrow
     {
+      gidAttachThread();
       auto _dlg = cast(gid_apache.arrowflight23.types.HeaderFunc*)userData;
       string _name = name.fromCString!(No.Free);
       string _value = value.fromCString!(No.Free);

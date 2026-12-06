@@ -11,6 +11,7 @@ import gid_apache.arrow21.c.types;
 import gid_apache.arrow21.types;
 
 /** */
+@gidGir("HalfFloatArrayBuilder", "HalfFloatArrayBuilderClass")
 class HalfFloatArrayBuilder : gid_apache.arrow21.array_builder.ArrayBuilder
 {
 
@@ -57,9 +58,16 @@ class HalfFloatArrayBuilder : gid_apache.arrow21.array_builder.ArrayBuilder
   /** */
   this() nothrow
   {
-    GArrowHalfFloatArrayBuilder* _cretval;
-    _cretval = garrow_half_float_array_builder_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowHalfFloatArrayBuilder* _cretval;
+      _cretval = garrow_half_float_array_builder_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

@@ -10,6 +10,7 @@ import gid_apache.arrow26.extension_data_type;
 import gid_apache.arrow26.types;
 
 /** */
+@gidGir("UnknownExtensionDataType", "UnknownExtensionDataTypeClass")
 class UnknownExtensionDataType : gid_apache.arrow26.extension_data_type.ExtensionDataType
 {
 
@@ -17,6 +18,15 @@ class UnknownExtensionDataType : gid_apache.arrow26.extension_data_type.Extensio
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

@@ -10,6 +10,7 @@ import gid_apache.arrow20.scalar;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("UInt64Scalar", "UInt64ScalarClass")
 class UInt64Scalar : gid_apache.arrow20.scalar.Scalar
 {
 
@@ -17,6 +18,15 @@ class UInt64Scalar : gid_apache.arrow20.scalar.Scalar
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -56,9 +66,16 @@ class UInt64Scalar : gid_apache.arrow20.scalar.Scalar
   /** */
   this(ulong value) nothrow
   {
-    GArrowUInt64Scalar* _cretval;
-    _cretval = garrow_uint64_scalar_new(value);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowUInt64Scalar* _cretval;
+      _cretval = garrow_uint64_scalar_new(value);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

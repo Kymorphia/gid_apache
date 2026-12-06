@@ -13,6 +13,7 @@ import gid_apache.arrow22.data_type;
 import gid_apache.arrow22.types;
 
 /** */
+@gidGir("RunEndEncodedArray", "RunEndEncodedArrayClass")
 class RunEndEncodedArray : gid_apache.arrow22.array.Array
 {
 
@@ -20,6 +21,15 @@ class RunEndEncodedArray : gid_apache.arrow22.array.Array
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -71,12 +81,19 @@ class RunEndEncodedArray : gid_apache.arrow22.array.Array
   /** */
   this(gid_apache.arrow22.data_type.DataType dataType, long logicalLength, gid_apache.arrow22.array.Array runEnds, gid_apache.arrow22.array.Array values, long logicalOffset)
   {
-    GArrowRunEndEncodedArray* _cretval;
-    GError *_err;
-    _cretval = garrow_run_end_encoded_array_new(dataType ? cast(GArrowDataType*)dataType._cPtr(No.Dup) : null, logicalLength, runEnds ? cast(GArrowArray*)runEnds._cPtr(No.Dup) : null, values ? cast(GArrowArray*)values._cPtr(No.Dup) : null, logicalOffset, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowRunEndEncodedArray* _cretval;
+      GError *_err;
+      _cretval = garrow_run_end_encoded_array_new(dataType ? cast(GArrowDataType*)dataType._cPtr(No.Dup) : null, logicalLength, runEnds ? cast(GArrowArray*)runEnds._cPtr(No.Dup) : null, values ? cast(GArrowArray*)values._cPtr(No.Dup) : null, logicalOffset, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

@@ -11,6 +11,7 @@ import gid_apache.arrow20.scalar;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("UnionScalar", "UnionScalarClass")
 class UnionScalar : gid_apache.arrow20.scalar.Scalar
 {
 
@@ -18,6 +19,15 @@ class UnionScalar : gid_apache.arrow20.scalar.Scalar
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

@@ -16,6 +16,7 @@ import gid_apache.arrow22.stream_listener;
 import gid_apache.arrow22.types;
 
 /** */
+@gidGir("StreamDecoder", "StreamDecoderClass")
 class StreamDecoder : gid.gobject2.object.ObjectWrap
 {
 
@@ -23,6 +24,15 @@ class StreamDecoder : gid.gobject2.object.ObjectWrap
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -71,9 +81,16 @@ class StreamDecoder : gid.gobject2.object.ObjectWrap
   /** */
   this(gid_apache.arrow22.stream_listener.StreamListener listener, gid_apache.arrow22.read_options.ReadOptions options = null) nothrow
   {
-    GArrowStreamDecoder* _cretval;
-    _cretval = garrow_stream_decoder_new(listener ? cast(GArrowStreamListener*)listener._cPtr(No.Dup) : null, options ? cast(GArrowReadOptions*)options._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowStreamDecoder* _cretval;
+      _cretval = garrow_stream_decoder_new(listener ? cast(GArrowStreamListener*)listener._cPtr(No.Dup) : null, options ? cast(GArrowReadOptions*)options._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /**

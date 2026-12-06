@@ -14,6 +14,7 @@ import gid_apache.arrow24.table;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("SourceNodeOptions", "SourceNodeOptionsClass")
 class SourceNodeOptions : gid_apache.arrow24.execute_node_options.ExecuteNodeOptions
 {
 
@@ -21,6 +22,15 @@ class SourceNodeOptions : gid_apache.arrow24.execute_node_options.ExecuteNodeOpt
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

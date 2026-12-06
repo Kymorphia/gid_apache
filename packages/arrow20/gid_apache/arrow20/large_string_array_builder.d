@@ -11,6 +11,7 @@ import gid_apache.arrow20.large_binary_array_builder;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("LargeStringArrayBuilder", "LargeStringArrayBuilderClass")
 class LargeStringArrayBuilder : gid_apache.arrow20.large_binary_array_builder.LargeBinaryArrayBuilder
 {
 
@@ -57,9 +58,16 @@ class LargeStringArrayBuilder : gid_apache.arrow20.large_binary_array_builder.La
   /** */
   this() nothrow
   {
-    GArrowLargeStringArrayBuilder* _cretval;
-    _cretval = garrow_large_string_array_builder_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowLargeStringArrayBuilder* _cretval;
+      _cretval = garrow_large_string_array_builder_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

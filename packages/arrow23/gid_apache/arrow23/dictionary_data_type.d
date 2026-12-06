@@ -12,6 +12,7 @@ import gid_apache.arrow23.fixed_width_data_type;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("DictionaryDataType", "DictionaryDataTypeClass")
 class DictionaryDataType : gid_apache.arrow23.fixed_width_data_type.FixedWidthDataType
 {
 
@@ -19,6 +20,15 @@ class DictionaryDataType : gid_apache.arrow23.fixed_width_data_type.FixedWidthDa
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -58,9 +68,16 @@ class DictionaryDataType : gid_apache.arrow23.fixed_width_data_type.FixedWidthDa
   /** */
   this(gid_apache.arrow23.data_type.DataType indexDataType, gid_apache.arrow23.data_type.DataType valueDataType, bool ordered) nothrow
   {
-    GArrowDictionaryDataType* _cretval;
-    _cretval = garrow_dictionary_data_type_new(indexDataType ? cast(GArrowDataType*)indexDataType._cPtr(No.Dup) : null, valueDataType ? cast(GArrowDataType*)valueDataType._cPtr(No.Dup) : null, ordered);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowDictionaryDataType* _cretval;
+      _cretval = garrow_dictionary_data_type_new(indexDataType ? cast(GArrowDataType*)indexDataType._cPtr(No.Dup) : null, valueDataType ? cast(GArrowDataType*)valueDataType._cPtr(No.Dup) : null, ordered);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

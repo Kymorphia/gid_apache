@@ -10,6 +10,7 @@ import gid_apache.arrow26.data_type;
 import gid_apache.arrow26.types;
 
 /** */
+@gidGir("FixedWidthDataType", "FixedWidthDataTypeClass")
 class FixedWidthDataType : gid_apache.arrow26.data_type.DataType
 {
 
@@ -17,6 +18,15 @@ class FixedWidthDataType : gid_apache.arrow26.data_type.DataType
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

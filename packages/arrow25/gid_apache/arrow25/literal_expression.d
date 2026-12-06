@@ -12,6 +12,7 @@ import gid_apache.arrow25.expression;
 import gid_apache.arrow25.types;
 
 /** */
+@gidGir("LiteralExpression", "LiteralExpressionClass")
 class LiteralExpression : gid_apache.arrow25.expression.Expression
 {
 
@@ -19,6 +20,15 @@ class LiteralExpression : gid_apache.arrow25.expression.Expression
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -67,9 +77,16 @@ class LiteralExpression : gid_apache.arrow25.expression.Expression
   /** */
   this(gid_apache.arrow25.datum.Datum datum) nothrow
   {
-    GArrowLiteralExpression* _cretval;
-    _cretval = garrow_literal_expression_new(datum ? cast(GArrowDatum*)datum._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowLiteralExpression* _cretval;
+      _cretval = garrow_literal_expression_new(datum ? cast(GArrowDatum*)datum._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

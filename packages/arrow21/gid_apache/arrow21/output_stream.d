@@ -18,6 +18,7 @@ import gid_apache.arrow21.writable_mixin;
 import gid_apache.arrow21.write_options;
 
 /** */
+@gidGir("OutputStream", "OutputStreamClass")
 class OutputStream : gid.gobject2.object.ObjectWrap, gid_apache.arrow21.file.File, gid_apache.arrow21.writable.Writable
 {
 
@@ -25,6 +26,15 @@ class OutputStream : gid.gobject2.object.ObjectWrap, gid_apache.arrow21.file.Fil
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

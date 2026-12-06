@@ -11,6 +11,7 @@ import gid_apache.arrow26.function_options;
 import gid_apache.arrow26.types;
 
 /** */
+@gidGir("RoundTemporalOptions", "RoundTemporalOptionsClass")
 class RoundTemporalOptions : gid_apache.arrow26.function_options.FunctionOptions
 {
 
@@ -158,9 +159,16 @@ class RoundTemporalOptions : gid_apache.arrow26.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowRoundTemporalOptions* _cretval;
-    _cretval = garrow_round_temporal_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowRoundTemporalOptions* _cretval;
+      _cretval = garrow_round_temporal_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

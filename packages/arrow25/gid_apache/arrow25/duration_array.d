@@ -12,6 +12,7 @@ import gid_apache.arrow25.numeric_array;
 import gid_apache.arrow25.types;
 
 /** */
+@gidGir("DurationArray", "DurationArrayClass")
 class DurationArray : gid_apache.arrow25.numeric_array.NumericArray
 {
 
@@ -19,6 +20,15 @@ class DurationArray : gid_apache.arrow25.numeric_array.NumericArray
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -58,9 +68,16 @@ class DurationArray : gid_apache.arrow25.numeric_array.NumericArray
   /** */
   this(gid_apache.arrow25.duration_data_type.DurationDataType dataType, long length, gid_apache.arrow25.buffer.Buffer data, gid_apache.arrow25.buffer.Buffer nullBitmap, long nNulls) nothrow
   {
-    GArrowDurationArray* _cretval;
-    _cretval = garrow_duration_array_new(dataType ? cast(GArrowDurationDataType*)dataType._cPtr(No.Dup) : null, length, data ? cast(GArrowBuffer*)data._cPtr(No.Dup) : null, nullBitmap ? cast(GArrowBuffer*)nullBitmap._cPtr(No.Dup) : null, nNulls);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowDurationArray* _cretval;
+      _cretval = garrow_duration_array_new(dataType ? cast(GArrowDurationDataType*)dataType._cPtr(No.Dup) : null, length, data ? cast(GArrowBuffer*)data._cPtr(No.Dup) : null, nullBitmap ? cast(GArrowBuffer*)nullBitmap._cPtr(No.Dup) : null, nNulls);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

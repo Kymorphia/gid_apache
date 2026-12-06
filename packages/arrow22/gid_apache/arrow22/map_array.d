@@ -13,6 +13,7 @@ import gid_apache.arrow22.list_array;
 import gid_apache.arrow22.types;
 
 /** */
+@gidGir("MapArray", "MapArrayClass")
 class MapArray : gid_apache.arrow22.list_array.ListArray
 {
 
@@ -20,6 +21,15 @@ class MapArray : gid_apache.arrow22.list_array.ListArray
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -77,12 +87,19 @@ class MapArray : gid_apache.arrow22.list_array.ListArray
   /** */
   this(gid_apache.arrow22.array.Array offsets, gid_apache.arrow22.array.Array keys, gid_apache.arrow22.array.Array items)
   {
-    GArrowMapArray* _cretval;
-    GError *_err;
-    _cretval = garrow_map_array_new(offsets ? cast(GArrowArray*)offsets._cPtr(No.Dup) : null, keys ? cast(GArrowArray*)keys._cPtr(No.Dup) : null, items ? cast(GArrowArray*)items._cPtr(No.Dup) : null, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowMapArray* _cretval;
+      GError *_err;
+      _cretval = garrow_map_array_new(offsets ? cast(GArrowArray*)offsets._cPtr(No.Dup) : null, keys ? cast(GArrowArray*)keys._cPtr(No.Dup) : null, items ? cast(GArrowArray*)items._cPtr(No.Dup) : null, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

@@ -11,6 +11,7 @@ import gid_apache.arrow21.function_options;
 import gid_apache.arrow21.types;
 
 /** */
+@gidGir("SplitPatternOptions", "SplitPatternOptionsClass")
 class SplitPatternOptions : gid_apache.arrow21.function_options.FunctionOptions
 {
 
@@ -109,9 +110,16 @@ class SplitPatternOptions : gid_apache.arrow21.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowSplitPatternOptions* _cretval;
-    _cretval = garrow_split_pattern_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowSplitPatternOptions* _cretval;
+      _cretval = garrow_split_pattern_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

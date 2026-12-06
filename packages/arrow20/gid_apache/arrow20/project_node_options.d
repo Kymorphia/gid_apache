@@ -11,6 +11,7 @@ import gid_apache.arrow20.expression;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("ProjectNodeOptions", "ProjectNodeOptionsClass")
 class ProjectNodeOptions : gid_apache.arrow20.execute_node_options.ExecuteNodeOptions
 {
 
@@ -18,6 +19,15 @@ class ProjectNodeOptions : gid_apache.arrow20.execute_node_options.ExecuteNodeOp
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -57,18 +67,25 @@ class ProjectNodeOptions : gid_apache.arrow20.execute_node_options.ExecuteNodeOp
   /** */
   this(gid_apache.arrow20.expression.Expression[] expressions, string[] names = null) nothrow
   {
-    GArrowProjectNodeOptions* _cretval;
-    auto _expressions = gListFromD!(gid_apache.arrow20.expression.Expression)(expressions);
-    scope(exit) containerFree!(GList*, gid_apache.arrow20.expression.Expression, GidOwnership.None)(_expressions);
-    size_t _nNames;
-    if (names)
-      _nNames = cast(size_t)names.length;
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowProjectNodeOptions* _cretval;
+      auto _expressions = gListFromD!(gid_apache.arrow20.expression.Expression)(expressions);
+      scope(exit) containerFree!(GList*, gid_apache.arrow20.expression.Expression, GidOwnership.None)(_expressions);
+      size_t _nNames;
+      if (names)
+        _nNames = cast(size_t)names.length;
 
-    auto _names_arr = new char*[](names.length);
-    auto _names = cast(char**)_names_arr.ptr;
-    foreach (i, s; names) _names[i] = s.toCString!(No.Malloc);
-    _cretval = garrow_project_node_options_new(_expressions, _names, _nNames);
-    this(_cretval, Yes.Take);
+      auto _names_arr = new char*[](names.length);
+      auto _names = cast(char**)_names_arr.ptr;
+      foreach (i, s; names) _names[i] = s.toCString!(No.Malloc);
+      _cretval = garrow_project_node_options_new(_expressions, _names, _nNames);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

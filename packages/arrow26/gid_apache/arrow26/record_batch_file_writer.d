@@ -15,6 +15,7 @@ import gid_apache.arrow26.types;
 import gid_apache.arrow26.write_options;
 
 /** */
+@gidGir("RecordBatchFileWriter", "RecordBatchFileWriterClass")
 class RecordBatchFileWriter : gid_apache.arrow26.record_batch_stream_writer.RecordBatchStreamWriter
 {
 
@@ -22,6 +23,15 @@ class RecordBatchFileWriter : gid_apache.arrow26.record_batch_stream_writer.Reco
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -61,12 +71,19 @@ class RecordBatchFileWriter : gid_apache.arrow26.record_batch_stream_writer.Reco
   /** */
   this(gid_apache.arrow26.output_stream.OutputStream sink, gid_apache.arrow26.schema.Schema schema)
   {
-    GArrowRecordBatchFileWriter* _cretval;
-    GError *_err;
-    _cretval = garrow_record_batch_file_writer_new(sink ? cast(GArrowOutputStream*)sink._cPtr(No.Dup) : null, schema ? cast(GArrowSchema*)schema._cPtr(No.Dup) : null, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowRecordBatchFileWriter* _cretval;
+      GError *_err;
+      _cretval = garrow_record_batch_file_writer_new(sink ? cast(GArrowOutputStream*)sink._cPtr(No.Dup) : null, schema ? cast(GArrowSchema*)schema._cPtr(No.Dup) : null, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

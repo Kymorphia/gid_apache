@@ -11,6 +11,7 @@ import gid_apache.arrow20.decimal_data_type;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("Decimal128DataType", "Decimal128DataTypeClass")
 class Decimal128DataType : gid_apache.arrow20.decimal_data_type.DecimalDataType
 {
 
@@ -18,6 +19,15 @@ class Decimal128DataType : gid_apache.arrow20.decimal_data_type.DecimalDataType
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -57,12 +67,19 @@ class Decimal128DataType : gid_apache.arrow20.decimal_data_type.DecimalDataType
   /** */
   this(int precision, int scale)
   {
-    GArrowDecimal128DataType* _cretval;
-    GError *_err;
-    _cretval = garrow_decimal128_data_type_new(precision, scale, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowDecimal128DataType* _cretval;
+      GError *_err;
+      _cretval = garrow_decimal128_data_type_new(precision, scale, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

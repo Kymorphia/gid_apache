@@ -12,6 +12,7 @@ import gid_apache.arrow26.scalar;
 import gid_apache.arrow26.types;
 
 /** */
+@gidGir("RoundToMultipleOptions", "RoundToMultipleOptionsClass")
 class RoundToMultipleOptions : gid_apache.arrow26.function_options.FunctionOptions
 {
 
@@ -106,9 +107,16 @@ class RoundToMultipleOptions : gid_apache.arrow26.function_options.FunctionOptio
   /** */
   this() nothrow
   {
-    GArrowRoundToMultipleOptions* _cretval;
-    _cretval = garrow_round_to_multiple_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowRoundToMultipleOptions* _cretval;
+      _cretval = garrow_round_to_multiple_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

@@ -13,6 +13,7 @@ import gid_apache.arrow23.c.types;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("MutableBuffer", "MutableBufferClass")
 class MutableBuffer : gid_apache.arrow23.buffer.Buffer
 {
 
@@ -20,6 +21,15 @@ class MutableBuffer : gid_apache.arrow23.buffer.Buffer
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -59,14 +69,21 @@ class MutableBuffer : gid_apache.arrow23.buffer.Buffer
   /** */
   this(ubyte[] data) nothrow
   {
-    GArrowMutableBuffer* _cretval;
-    long _size;
-    if (data)
-      _size = cast(long)data.length;
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowMutableBuffer* _cretval;
+      long _size;
+      if (data)
+        _size = cast(long)data.length;
 
-    auto _data = cast(ubyte*)data.ptr;
-    _cretval = garrow_mutable_buffer_new(_data, _size);
-    this(_cretval, Yes.Take);
+      auto _data = cast(ubyte*)data.ptr;
+      _cretval = garrow_mutable_buffer_new(_data, _size);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

@@ -13,6 +13,7 @@ import gid_apache.arrow24.scalar;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("Decimal32Scalar", "Decimal32ScalarClass")
 class Decimal32Scalar : gid_apache.arrow24.scalar.Scalar
 {
 
@@ -20,6 +21,15 @@ class Decimal32Scalar : gid_apache.arrow24.scalar.Scalar
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -59,9 +69,16 @@ class Decimal32Scalar : gid_apache.arrow24.scalar.Scalar
   /** */
   this(gid_apache.arrow24.decimal32_data_type.Decimal32DataType dataType, gid_apache.arrow24.decimal32.Decimal32 value) nothrow
   {
-    GArrowDecimal32Scalar* _cretval;
-    _cretval = garrow_decimal32_scalar_new(dataType ? cast(GArrowDecimal32DataType*)dataType._cPtr(No.Dup) : null, value ? cast(GArrowDecimal32*)value._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowDecimal32Scalar* _cretval;
+      _cretval = garrow_decimal32_scalar_new(dataType ? cast(GArrowDecimal32DataType*)dataType._cPtr(No.Dup) : null, value ? cast(GArrowDecimal32*)value._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

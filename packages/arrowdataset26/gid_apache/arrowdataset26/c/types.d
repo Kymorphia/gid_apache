@@ -4,9 +4,19 @@ module gid_apache.arrowdataset26.c.types;
 public import gid.core.basictypes;
 public import gid_apache.arrow26.c.types;
 
+/// GIR namespace of the binding (used to export D-defined GObject types to GIR)
+enum string _gidGirNamespace = "ArrowDataset";
+
+/// GIR namespace version of the binding
+enum string _gidGirVersion = "26.0";
+
+/// C headers of the binding library (included by the C headers of D libraries using its types)
+enum string[] _gidGirCIncludes = ["arrow-dataset-glib/arrow-dataset-glib.h"];
+
 /**
     They are corresponding to `arrow::dataset::SegmentEncoding` values.
 */
+@gidGir("SegmentEncoding")
 enum GADatasetSegmentEncoding
 {
   /**

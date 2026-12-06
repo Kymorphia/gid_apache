@@ -10,6 +10,7 @@ import gid_apache.arrowflight19.c.types;
 import gid_apache.arrowflight19.types;
 
 /** */
+@gidGir("CallOptions", "CallOptionsClass")
 class CallOptions : gid.gobject2.object.ObjectWrap
 {
 
@@ -79,9 +80,16 @@ class CallOptions : gid.gobject2.object.ObjectWrap
   /** */
   this() nothrow
   {
-    GAFlightCallOptions* _cretval;
-    _cretval = gaflight_call_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GAFlightCallOptions* _cretval;
+      _cretval = gaflight_call_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /**
@@ -116,6 +124,7 @@ class CallOptions : gid.gobject2.object.ObjectWrap
   {
     extern(C) void _funcCallback(const(char)* name, const(char)* value, void* userData) nothrow
     {
+      gidAttachThread();
       auto _dlg = cast(gid_apache.arrowflight19.types.HeaderFunc*)userData;
       string _name = name.fromCString!(No.Free);
       string _value = value.fromCString!(No.Free);

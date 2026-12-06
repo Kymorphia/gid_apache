@@ -12,6 +12,7 @@ import gid_apache.arrow26.c.types;
 import gid_apache.arrow26.types;
 
 /** */
+@gidGir("StringViewArray", "StringViewArrayClass")
 class StringViewArray : gid_apache.arrow26.binary_view_array.BinaryViewArray
 {
 
@@ -19,6 +20,15 @@ class StringViewArray : gid_apache.arrow26.binary_view_array.BinaryViewArray
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -58,11 +68,18 @@ class StringViewArray : gid_apache.arrow26.binary_view_array.BinaryViewArray
   /** */
   this(long length, gid_apache.arrow26.buffer.Buffer views, gid_apache.arrow26.buffer.Buffer[] dataBuffers, gid_apache.arrow26.buffer.Buffer nullBitmap, long nNulls, long offset) nothrow
   {
-    GArrowStringViewArray* _cretval;
-    auto _dataBuffers = gListFromD!(gid_apache.arrow26.buffer.Buffer)(dataBuffers);
-    scope(exit) containerFree!(GList*, gid_apache.arrow26.buffer.Buffer, GidOwnership.None)(_dataBuffers);
-    _cretval = garrow_string_view_array_new(length, views ? cast(GArrowBuffer*)views._cPtr(No.Dup) : null, _dataBuffers, nullBitmap ? cast(GArrowBuffer*)nullBitmap._cPtr(No.Dup) : null, nNulls, offset);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowStringViewArray* _cretval;
+      auto _dataBuffers = gListFromD!(gid_apache.arrow26.buffer.Buffer)(dataBuffers);
+      scope(exit) containerFree!(GList*, gid_apache.arrow26.buffer.Buffer, GidOwnership.None)(_dataBuffers);
+      _cretval = garrow_string_view_array_new(length, views ? cast(GArrowBuffer*)views._cPtr(No.Dup) : null, _dataBuffers, nullBitmap ? cast(GArrowBuffer*)nullBitmap._cPtr(No.Dup) : null, nNulls, offset);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

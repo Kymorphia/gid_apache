@@ -12,6 +12,7 @@ import gid_apache.arrowdataset24.fragment;
 import gid_apache.arrowdataset24.types;
 
 /** */
+@gidGir("InMemoryFragment", "InMemoryFragmentClass")
 class InMemoryFragment : gid_apache.arrowdataset24.fragment.Fragment
 {
 
@@ -19,6 +20,15 @@ class InMemoryFragment : gid_apache.arrowdataset24.fragment.Fragment
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -58,16 +68,23 @@ class InMemoryFragment : gid_apache.arrowdataset24.fragment.Fragment
   /** */
   this(gid_apache.arrow24.schema.Schema schema, gid_apache.arrow24.record_batch.RecordBatch[] recordBatches) nothrow
   {
-    GADatasetInMemoryFragment* _cretval;
-    size_t _nRecordBatches;
-    if (recordBatches)
-      _nRecordBatches = cast(size_t)recordBatches.length;
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GADatasetInMemoryFragment* _cretval;
+      size_t _nRecordBatches;
+      if (recordBatches)
+        _nRecordBatches = cast(size_t)recordBatches.length;
 
-    auto _recordBatches_arr = new GArrowRecordBatch*[](recordBatches.length);
-    auto _recordBatches = cast(GArrowRecordBatch**)_recordBatches_arr.ptr;
-    foreach (i, obj; recordBatches) _recordBatches[i] = obj ? cast(GArrowRecordBatch*)obj._cPtr(No.Dup) : null;
-    _cretval = gadataset_in_memory_fragment_new(schema ? cast(GArrowSchema*)schema._cPtr(No.Dup) : null, _recordBatches, _nRecordBatches);
-    this(_cretval, Yes.Take);
+      auto _recordBatches_arr = new GArrowRecordBatch*[](recordBatches.length);
+      auto _recordBatches = cast(GArrowRecordBatch**)_recordBatches_arr.ptr;
+      foreach (i, obj; recordBatches) _recordBatches[i] = obj ? cast(GArrowRecordBatch*)obj._cPtr(No.Dup) : null;
+      _cretval = gadataset_in_memory_fragment_new(schema ? cast(GArrowSchema*)schema._cPtr(No.Dup) : null, _recordBatches, _nRecordBatches);
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

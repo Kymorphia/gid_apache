@@ -11,6 +11,7 @@ import gid_apache.arrow26.function_options;
 import gid_apache.arrow26.types;
 
 /** */
+@gidGir("DayOfWeekOptions", "DayOfWeekOptionsClass")
 class DayOfWeekOptions : gid_apache.arrow26.function_options.FunctionOptions
 {
 
@@ -97,9 +98,16 @@ class DayOfWeekOptions : gid_apache.arrow26.function_options.FunctionOptions
   /** */
   this() nothrow
   {
-    GArrowDayOfWeekOptions* _cretval;
-    _cretval = garrow_day_of_week_options_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowDayOfWeekOptions* _cretval;
+      _cretval = garrow_day_of_week_options_new();
+      this(_cretval, Yes.Take);
+    }
   }
 }
 

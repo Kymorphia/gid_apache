@@ -16,6 +16,7 @@ import gid_apache.arrow25.seekable_input_stream;
 import gid_apache.arrow25.types;
 
 /** */
+@gidGir("FileInputStream", "FileInputStreamClass")
 class FileInputStream : gid_apache.arrow25.seekable_input_stream.SeekableInputStream
 {
 
@@ -23,6 +24,15 @@ class FileInputStream : gid_apache.arrow25.seekable_input_stream.SeekableInputSt
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -62,13 +72,20 @@ class FileInputStream : gid_apache.arrow25.seekable_input_stream.SeekableInputSt
   /** */
   this(string path)
   {
-    GArrowFileInputStream* _cretval;
-    const(char)* _path = path.toCString!(No.Malloc, No.Nullable);
-    GError *_err;
-    _cretval = garrow_file_input_stream_new(_path, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowFileInputStream* _cretval;
+      const(char)* _path = path.toCString!(No.Malloc, No.Nullable);
+      GError *_err;
+      _cretval = garrow_file_input_stream_new(_path, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

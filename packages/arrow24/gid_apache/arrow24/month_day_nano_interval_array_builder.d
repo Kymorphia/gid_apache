@@ -12,6 +12,7 @@ import gid_apache.arrow24.month_day_nano;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("MonthDayNanoIntervalArrayBuilder", "MonthDayNanoIntervalArrayBuilderClass")
 class MonthDayNanoIntervalArrayBuilder : gid_apache.arrow24.array_builder.ArrayBuilder
 {
 
@@ -58,9 +59,16 @@ class MonthDayNanoIntervalArrayBuilder : gid_apache.arrow24.array_builder.ArrayB
   /** */
   this() nothrow
   {
-    GArrowMonthDayNanoIntervalArrayBuilder* _cretval;
-    _cretval = garrow_month_day_nano_interval_array_builder_new();
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowMonthDayNanoIntervalArrayBuilder* _cretval;
+      _cretval = garrow_month_day_nano_interval_array_builder_new();
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

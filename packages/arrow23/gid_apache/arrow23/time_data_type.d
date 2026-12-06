@@ -10,6 +10,7 @@ import gid_apache.arrow23.temporal_data_type;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("TimeDataType", "TimeDataTypeClass")
 class TimeDataType : gid_apache.arrow23.temporal_data_type.TemporalDataType
 {
 
@@ -17,6 +18,15 @@ class TimeDataType : gid_apache.arrow23.temporal_data_type.TemporalDataType
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */

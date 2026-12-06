@@ -16,6 +16,7 @@ import gid_apache.arrow24.writable;
 import gid_apache.arrow24.writable_mixin;
 
 /** */
+@gidGir("GIOOutputStream", "GIOOutputStreamClass")
 class GIOOutputStream : gid_apache.arrow24.output_stream.OutputStream
 {
 
@@ -23,6 +24,15 @@ class GIOOutputStream : gid_apache.arrow24.output_stream.OutputStream
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -68,9 +78,16 @@ class GIOOutputStream : gid_apache.arrow24.output_stream.OutputStream
   /** */
   this(gid.gio2.output_stream.OutputStream gioOutputStream) nothrow
   {
-    GArrowGIOOutputStream* _cretval;
-    _cretval = garrow_gio_output_stream_new(gioOutputStream ? cast(GOutputStream*)gioOutputStream._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowGIOOutputStream* _cretval;
+      _cretval = garrow_gio_output_stream_new(gioOutputStream ? cast(GOutputStream*)gioOutputStream._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

@@ -11,6 +11,7 @@ import gid_apache.arrow24.time32_data_type;
 import gid_apache.arrow24.types;
 
 /** */
+@gidGir("Time32Scalar", "Time32ScalarClass")
 class Time32Scalar : gid_apache.arrow24.scalar.Scalar
 {
 
@@ -18,6 +19,15 @@ class Time32Scalar : gid_apache.arrow24.scalar.Scalar
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -57,9 +67,16 @@ class Time32Scalar : gid_apache.arrow24.scalar.Scalar
   /** */
   this(gid_apache.arrow24.time32_data_type.Time32DataType dataType, int value) nothrow
   {
-    GArrowTime32Scalar* _cretval;
-    _cretval = garrow_time32_scalar_new(dataType ? cast(GArrowTime32DataType*)dataType._cPtr(No.Dup) : null, value);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowTime32Scalar* _cretval;
+      _cretval = garrow_time32_scalar_new(dataType ? cast(GArrowTime32DataType*)dataType._cPtr(No.Dup) : null, value);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

@@ -14,6 +14,7 @@ import gid_apache.arrow23.dictionary_data_type;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("DictionaryArray", "DictionaryArrayClass")
 class DictionaryArray : gid_apache.arrow23.array.Array
 {
 
@@ -21,6 +22,15 @@ class DictionaryArray : gid_apache.arrow23.array.Array
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -72,12 +82,19 @@ class DictionaryArray : gid_apache.arrow23.array.Array
   /** */
   this(gid_apache.arrow23.data_type.DataType dataType, gid_apache.arrow23.array.Array indices, gid_apache.arrow23.array.Array dictionary)
   {
-    GArrowDictionaryArray* _cretval;
-    GError *_err;
-    _cretval = garrow_dictionary_array_new(dataType ? cast(GArrowDataType*)dataType._cPtr(No.Dup) : null, indices ? cast(GArrowArray*)indices._cPtr(No.Dup) : null, dictionary ? cast(GArrowArray*)dictionary._cPtr(No.Dup) : null, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowDictionaryArray* _cretval;
+      GError *_err;
+      _cretval = garrow_dictionary_array_new(dataType ? cast(GArrowDataType*)dataType._cPtr(No.Dup) : null, indices ? cast(GArrowArray*)indices._cPtr(No.Dup) : null, dictionary ? cast(GArrowArray*)dictionary._cPtr(No.Dup) : null, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

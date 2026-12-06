@@ -11,6 +11,7 @@ import gid_apache.arrow25.execute_node_options;
 import gid_apache.arrow25.types;
 
 /** */
+@gidGir("HashJoinNodeOptions", "HashJoinNodeOptionsClass")
 class HashJoinNodeOptions : gid_apache.arrow25.execute_node_options.ExecuteNodeOptions
 {
 
@@ -18,6 +19,15 @@ class HashJoinNodeOptions : gid_apache.arrow25.execute_node_options.ExecuteNodeO
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -57,26 +67,33 @@ class HashJoinNodeOptions : gid_apache.arrow25.execute_node_options.ExecuteNodeO
   /** */
   this(gid_apache.arrow25.types.JoinType type, string[] leftKeys, string[] rightKeys)
   {
-    GArrowHashJoinNodeOptions* _cretval;
-    size_t _nLeftKeys;
-    if (leftKeys)
-      _nLeftKeys = cast(size_t)leftKeys.length;
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowHashJoinNodeOptions* _cretval;
+      size_t _nLeftKeys;
+      if (leftKeys)
+        _nLeftKeys = cast(size_t)leftKeys.length;
 
-    auto _leftKeys_arr = new char*[](leftKeys.length);
-    auto _leftKeys = cast(char**)_leftKeys_arr.ptr;
-    foreach (i, s; leftKeys) _leftKeys[i] = s.toCString!(No.Malloc);
-    size_t _nRightKeys;
-    if (rightKeys)
-      _nRightKeys = cast(size_t)rightKeys.length;
+      auto _leftKeys_arr = new char*[](leftKeys.length);
+      auto _leftKeys = cast(char**)_leftKeys_arr.ptr;
+      foreach (i, s; leftKeys) _leftKeys[i] = s.toCString!(No.Malloc);
+      size_t _nRightKeys;
+      if (rightKeys)
+        _nRightKeys = cast(size_t)rightKeys.length;
 
-    auto _rightKeys_arr = new char*[](rightKeys.length);
-    auto _rightKeys = cast(char**)_rightKeys_arr.ptr;
-    foreach (i, s; rightKeys) _rightKeys[i] = s.toCString!(No.Malloc);
-    GError *_err;
-    _cretval = garrow_hash_join_node_options_new(type, _leftKeys, _nLeftKeys, _rightKeys, _nRightKeys, &_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+      auto _rightKeys_arr = new char*[](rightKeys.length);
+      auto _rightKeys = cast(char**)_rightKeys_arr.ptr;
+      foreach (i, s; rightKeys) _rightKeys[i] = s.toCString!(No.Malloc);
+      GError *_err;
+      _cretval = garrow_hash_join_node_options_new(type, _leftKeys, _nLeftKeys, _rightKeys, _nRightKeys, &_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

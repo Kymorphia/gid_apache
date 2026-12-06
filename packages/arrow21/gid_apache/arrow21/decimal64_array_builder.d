@@ -14,6 +14,7 @@ import gid_apache.arrow21.fixed_size_binary_array_builder;
 import gid_apache.arrow21.types;
 
 /** */
+@gidGir("Decimal64ArrayBuilder", "Decimal64ArrayBuilderClass")
 class Decimal64ArrayBuilder : gid_apache.arrow21.fixed_size_binary_array_builder.FixedSizeBinaryArrayBuilder
 {
 
@@ -21,6 +22,15 @@ class Decimal64ArrayBuilder : gid_apache.arrow21.fixed_size_binary_array_builder
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -60,9 +70,16 @@ class Decimal64ArrayBuilder : gid_apache.arrow21.fixed_size_binary_array_builder
   /** */
   this(gid_apache.arrow21.decimal64_data_type.Decimal64DataType dataType) nothrow
   {
-    GArrowDecimal64ArrayBuilder* _cretval;
-    _cretval = garrow_decimal64_array_builder_new(dataType ? cast(GArrowDecimal64DataType*)dataType._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowDecimal64ArrayBuilder* _cretval;
+      _cretval = garrow_decimal64_array_builder_new(dataType ? cast(GArrowDecimal64DataType*)dataType._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 
   alias appendValue = gid_apache.arrow21.fixed_size_binary_array_builder.FixedSizeBinaryArrayBuilder.appendValue;

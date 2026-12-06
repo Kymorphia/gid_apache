@@ -19,6 +19,7 @@ import gid_apache.arrow20.source_node_options;
 import gid_apache.arrow20.types;
 
 /** */
+@gidGir("ExecutePlan", "ExecutePlanClass")
 class ExecutePlan : gid.gobject2.object.ObjectWrap
 {
 
@@ -65,12 +66,19 @@ class ExecutePlan : gid.gobject2.object.ObjectWrap
   /** */
   this()
   {
-    GArrowExecutePlan* _cretval;
-    GError *_err;
-    _cretval = garrow_execute_plan_new(&_err);
-    if (_err)
-      throw new ErrorWrap(_err, Yes.Take);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
+    }
+    else
+    {
+      GArrowExecutePlan* _cretval;
+      GError *_err;
+      _cretval = garrow_execute_plan_new(&_err);
+      if (_err)
+        throw new ErrorWrap(_err, Yes.Take);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /**

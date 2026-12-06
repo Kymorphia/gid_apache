@@ -12,6 +12,7 @@ import gid_apache.arrow23.field;
 import gid_apache.arrow23.types;
 
 /** */
+@gidGir("ListDataType", "ListDataTypeClass")
 class ListDataType : gid_apache.arrow23.base_list_data_type.BaseListDataType
 {
 
@@ -19,6 +20,15 @@ class ListDataType : gid_apache.arrow23.base_list_data_type.BaseListDataType
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
@@ -58,9 +68,16 @@ class ListDataType : gid_apache.arrow23.base_list_data_type.BaseListDataType
   /** */
   this(gid_apache.arrow23.field.Field field) nothrow
   {
-    GArrowListDataType* _cretval;
-    _cretval = garrow_list_data_type_new(field ? cast(GArrowField*)field._cPtr(No.Dup) : null);
-    this(_cretval, Yes.Take);
+    if (_usesDSubclassGType) // D subclass GType (see gid.gobject2.object.DigSubclass)
+    {
+      this(_newDSubclassGObject(_dSubclassGType, true), Yes.Take);
+    }
+    else
+    {
+      GArrowListDataType* _cretval;
+      _cretval = garrow_list_data_type_new(field ? cast(GArrowField*)field._cPtr(No.Dup) : null);
+      this(_cretval, Yes.Take);
+    }
   }
 
   /** */

@@ -10,6 +10,7 @@ import gid_apache.parquet23.statistics;
 import gid_apache.parquet23.types;
 
 /** */
+@gidGir("DoubleStatistics", "DoubleStatisticsClass")
 class DoubleStatistics : gid_apache.parquet23.statistics.Statistics
 {
 
@@ -17,6 +18,15 @@ class DoubleStatistics : gid_apache.parquet23.statistics.Statistics
   this(void* ptr, Flag!"Take" take) nothrow
   {
     super(ptr, take);
+  }
+
+  /**
+      Constructor for D subclasses, creates an instance of the GType of the D class (see
+      [gid.gobject2.object.DigSubclass]).
+  */
+  protected this() nothrow
+  {
+    this(_newDSubclassGObject(_dSubclassGType), Yes.Take);
   }
 
   /** */
